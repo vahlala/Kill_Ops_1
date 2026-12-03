@@ -46,6 +46,7 @@ var last_game_won: bool = false                  # lu par la scène de fin
 var lives_bonus: int = 0
 var current_level: int = 0                       # index dans LEVELS (0 = niveau 1)
 var checkpoint: Vector2 = NO_CHECKPOINT          # dernière balise touchée dans ce niveau
+var play_time: float = 0.0                       # temps de jeu de la partie (s), hors pause et menus
 var _just_respawned: bool = false
 var _level_done: bool = false                    # arrivée touchée : plus de mort possible
 
@@ -55,7 +56,15 @@ func _ready() -> void:
 
 
 ## Nouvelle partie : vies et score remis à leur valeur de départ.
+## Chronomètre de partie : avance seulement dans un niveau, pas en pause.
+func _process(delta: float) -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.is_in_group("Niveau") and not get_tree().paused:
+		play_time += delta
+
+
 func reset() -> void:
+	play_time = 0.0
 	lives = starting_lives
 	score = 0
 	lives_bonus = 0

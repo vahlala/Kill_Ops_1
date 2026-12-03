@@ -9,6 +9,7 @@ extends GenericCharacter
 @export var score_value: int = 50
 
 var swarm: Essaim          # réglages partagés : vitesses, rayons, poids
+var debug_forces: Dictionary = {}   # dernières forces calculées (dessinées par le mode debug F11)
 
 @onready var hitbox: Area2D = $Hitbox
 
@@ -31,11 +32,13 @@ func _physics_process(delta: float) -> void:
 
 ## Appelé par l'Essaim à chaque frame physique.
 func flock(neighbors: Array[Criquet], target: Vector2, view: Rect2, floor_y: float, chasing: bool, delta: float) -> void:
-	var acceleration := separation(neighbors) * swarm.weight_separation \
-			+ alignment(neighbors) * swarm.weight_alignment \
-			+ cohesion(neighbors) * swarm.weight_cohesion \
-			+ seek(target) * swarm.weight_seek \
-			+ flee_bullets() * swarm.weight_flee
+	var sep := separation(neighbors) * swarm.weight_separation
+	var ali := alignment(neighbors) * swarm.weight_alignment
+	var coh := cohesion(neighbors) * swarm.weight_cohesion
+	var see := seek(target) * swarm.weight_seek
+	var fle := flee_bullets() * swarm.weight_flee
+	debug_forces = {"separation": sep, "alignement": ali, "cohesion": coh, "poursuite": see, "fuite": fle}
+	var acceleration := sep + ali + coh + see + fle
 	if chasing:
 		acceleration += stay_in_view(view) * swarm.weight_bounds
 		acceleration += stay_above(floor_y) * swarm.weight_ground

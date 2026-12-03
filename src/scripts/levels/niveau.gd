@@ -20,6 +20,7 @@ extends Node2D
 
 
 func _ready() -> void:
+	add_to_group("Niveau")                   # pour le chronomètre de partie (GameState)
 	Audio.play_music("jeu")
 	player.global_position = depart.global_position
 	if GameState.has_checkpoint():

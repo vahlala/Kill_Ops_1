@@ -30,6 +30,7 @@ var phase: int = 0
 var time: float = 0.0
 var _flash_timer: float = 0.0
 var _arena_wall: StaticBody2D
+var debug_desired: Vector2 = Vector2.ZERO   # vitesse désirée du comportement « arrive » (mode debug F11)
 
 @onready var state_machine: StateMachine = $StateMachine
 @onready var mouth: Marker2D = $Mouth
@@ -82,6 +83,7 @@ func fly_to(target: Vector2, delta: float, speed_factor: float = 1.0) -> void:
 	var desired := Vector2.ZERO
 	if distance > 1.0:
 		desired = offset / distance * top * minf(distance / slow_radius, 1.0)
+	debug_desired = desired
 	velocity = (velocity + (desired - velocity).limit_length(max_force * speed_factor) * delta).limit_length(top)
 	move_and_slide()
 	var player := get_player()

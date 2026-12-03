@@ -37,6 +37,7 @@ extends GenericCharacter
 var home: Vector2
 var chasing: bool = false
 var _spit_timer: float = 0.0
+var debug_force: Vector2 = Vector2.ZERO     # dernière force de braquage (mode debug F11)
 var _flash_timer: float = 0.0
 
 @onready var state_machine: StateMachine = $StateMachine
@@ -140,6 +141,7 @@ func apply_steering(force: Vector2, delta: float) -> void:
 		if global_position.y > player.global_position.y - 6.0:      # trop bas : remonter
 			force += _steer(Vector2.UP * max_speed) * weight_ground
 		set_facing(signf(player.global_position.x - global_position.x))   # regarde le joueur
+	debug_force = force
 	velocity = (velocity + force * delta).limit_length(max_speed)
 	move_and_slide()
 
