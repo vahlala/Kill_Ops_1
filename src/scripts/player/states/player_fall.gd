@@ -13,7 +13,12 @@ func physics_update(delta: float) -> void:
 	if player.is_on_floor():
 		go_to_ground_state()
 		return
-	# Vrai seulement pendant le coyote time : pas de double saut possible.
+	# Coyote time : saut normal juste après avoir quitté un rebord.
 	if player.wants_to_jump() and player.can_jump():
+		Transitioned.emit(self, "Jump")
+		return
+	# Sinon, deuxième appui en l'air : double saut.
+	if player.wants_to_jump() and player.can_double_jump():
+		player.double_jump()
 		Transitioned.emit(self, "Jump")
 		return

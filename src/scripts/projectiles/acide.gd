@@ -31,6 +31,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	Effets.impact(global_position, Color(1.0, 0.45, 0.15))
 	if body is Player:
 		body.take_damage(damage, Vector2(knockback.x * signf(velocity.x), knockback.y))
 	queue_free()

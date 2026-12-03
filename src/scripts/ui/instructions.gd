@@ -11,7 +11,7 @@ const CONTROLS := [
 	[["Left", "Right"], "Se déplacer"],
 	[["Up"], "Viser vers le haut"],
 	[["Down"], "S'accroupir / viser vers le bas (en l'air)"],
-	[["Jump"], "Sauter"],
+	[["Jump"], "Sauter (appuie 2 fois : double saut)"],
 	[["Shoot"], "Tirer (maintenir pour une rafale)"],
 ]
 

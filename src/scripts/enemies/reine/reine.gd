@@ -115,6 +115,7 @@ func spit_volley(count: int, spread_degrees: float) -> void:
 	if player == null or player.is_dead:
 		return
 	Audio.play_sfx("crachat", 0.0, 2.0)
+	play_once("Attack", "Fly")
 	var aim := (player.global_position + Vector2(0, 2) - mouth.global_position).angle()
 	for i in count:
 		var offset := 0.0 if count == 1 else lerpf(-spread_degrees, spread_degrees, float(i) / (count - 1))
@@ -125,6 +126,7 @@ func spit_volley(count: int, spread_degrees: float) -> void:
 
 ## Invoque une petite nuée qui attaque tout de suite.
 func summon_swarm(count: int) -> void:
+	play_once("Summon", "Fly")
 	var swarm: Essaim = essaim_scene.instantiate()
 	swarm.count = count
 	swarm.activation_distance = 100000.0

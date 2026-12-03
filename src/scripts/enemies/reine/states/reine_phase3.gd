@@ -37,12 +37,14 @@ func physics_update(delta: float) -> void:
 				var player := reine.get_player()
 				if player and not player.is_dead:
 					_dive_target = player.global_position + Vector2(0, -6)
+					reine.play_animation("Dive")
 					_start(Step.DIVE, 1.0)
 				else:
 					_start(Step.HOVER, 2.5)
 		Step.DIVE:
 			reine.fly_to(_dive_target, delta, 2.8)
 			if _timer <= 0.0 or reine.global_position.distance_to(_dive_target) < 10.0:
+				reine.play_animation("Fly")
 				_start(Step.CLIMB, 1.2)
 		Step.CLIMB:
 			reine.fly_to(reine.hover_point(170.0, 1.1), delta, 1.6)

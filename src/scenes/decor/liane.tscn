@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/liane.gd" id="1_li"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/liane.png" id="2_tx"]
+[ext_resource type="Shader" path="res://assets/shaders/liane.gdshader" id="3_sh"]
+
+[sub_resource type="ShaderMaterial" id="Mat_liane"]
+shader = ExtResource("3_sh")
+
+[node name="Liane" type="Sprite2D"]
+material = SubResource("Mat_liane")
+texture = ExtResource("2_tx")
+centered = false
+script = ExtResource("1_li")

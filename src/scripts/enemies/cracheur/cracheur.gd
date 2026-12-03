@@ -164,6 +164,7 @@ func can_spit(player: Player) -> bool:
 func spit(player: Player) -> void:
 	_spit_timer = spit_interval
 	Audio.play_sfx("crachat")
+	play_once("Attack", "Fly")
 	var acid: Acide = acid_scene.instantiate()
 	get_tree().current_scene.add_child(acid)
 	var direction := (player_chest(player) - mouth.global_position).normalized()

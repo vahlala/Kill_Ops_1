@@ -9,6 +9,7 @@ var _timer: float = 0.0
 func enter() -> void:
 	_timer = 1.2
 	reine.velocity = Vector2.ZERO
+	reine.play_once("Hurt", "Fly")
 
 
 func exit() -> void:

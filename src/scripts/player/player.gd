@@ -14,6 +14,8 @@ signal ammo_changed(heavy_ammo: int)   # balles de mitrailleuse restantes (0 = p
 @export_range(0.0, 1.0) var jump_cut: float = 0.45     # relâcher tôt = saut plus court
 @export var coyote_time: float = 0.1        # on peut encore sauter juste après le bord
 @export var jump_buffer_time: float = 0.1   # un saut pressé juste avant l'atterrissage compte
+@export var air_jumps: int = 1                # double saut : nombre de sauts en plein vol
+@export var double_jump_velocity: float = -250.0
 
 @export_group("Accroupi")
 @export_range(0.0, 1.0) var crouch_speed_factor: float = 0.35   # vitesse en marchant accroupi
@@ -38,6 +40,9 @@ const SHOOT_POSE := {"Idle": "Stand", "Run": "Run", "Jump": "Air", "Fall": "Air"
 
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
+var _air_jumps_left: int = 0
+var _double_jump_pending: bool = false        # l'état Jump ne doit pas refaire un saut normal
+var _in_double_jump: bool = false             # le double saut a toujours sa pleine hauteur
 var _invulnerable_timer: float = 0.0
 var _last_shot: float = 0.0
 var heavy_ammo: int = 0                    # > 0 : on tire à la mitrailleuse
@@ -109,6 +114,8 @@ func apply_horizontal_movement(direction: float, delta: float, speed_factor: flo
 func update_jump_timers(delta: float) -> void:
 	if is_on_floor():
 		_coyote_timer = coyote_time
+		_air_jumps_left = air_jumps                 # on retrouve son double saut en touchant le sol
+		_in_double_jump = false
 	else:
 		_coyote_timer -= delta
 
@@ -133,8 +140,32 @@ func jump() -> void:
 	_jump_buffer_timer = 0.0
 
 
+## Double saut : seulement en plein vol (hors coyote time), une fois par saut.
+func can_double_jump() -> bool:
+	return not is_on_floor() and _coyote_timer <= 0.0 and _air_jumps_left > 0
+
+
+func double_jump() -> void:
+	velocity.y = double_jump_velocity
+	_air_jumps_left -= 1
+	_jump_buffer_timer = 0.0
+	_double_jump_pending = true
+	_in_double_jump = true
+	Audio.play_sfx("saut", 0.0, 2.0)
+	Effets.double_saut(global_position + Vector2(0, 14))
+
+
+## Lu une seule fois par l'état Jump : vrai si on y entre par un double saut.
+func consume_double_jump() -> bool:
+	var was := _double_jump_pending
+	_double_jump_pending = false
+	return was
+
+
 func handle_jump_cut() -> void:
-	if Input.is_action_just_released("Jump") and velocity.y < 0.0:
+	# Relâcher Sauter coupe le saut normal (saut court) ; le double saut, lui,
+	# est un simple appui : il garde toute sa hauteur.
+	if Input.is_action_just_released("Jump") and velocity.y < 0.0 and not _in_double_jump:
 		velocity.y *= jump_cut
 #endregion
 

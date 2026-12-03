@@ -2,6 +2,15 @@
 
 [ext_resource type="Script" path="res://scripts/objects/checkpoint.gd" id="1_cp"]
 [ext_resource type="Texture2D" path="res://assets/sprites/objects/balise.png" id="2_tx"]
+[ext_resource type="Shader" path="res://assets/shaders/halo.gdshader" id="3_ha"]
+
+[sub_resource type="ShaderMaterial" id="Mat_halo"]
+resource_local_to_scene = true
+shader = ExtResource("3_ha")
+shader_parameter/color = Color(1, 0.2, 0.15, 1)
+shader_parameter/strength = 0.5
+shader_parameter/pulse_speed = 5.0
+shader_parameter/pulse_amount = 0.3
 
 [sub_resource type="RectangleShape2D" id="Rect_cp"]
 size = Vector2(16, 40)
@@ -10,6 +19,14 @@ size = Vector2(16, 40)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_cp")
+
+[node name="Halo" type="ColorRect" parent="."]
+material = SubResource("Mat_halo")
+offset_left = -16.0
+offset_top = -36.0
+offset_right = 16.0
+offset_bottom = -4.0
+mouse_filter = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -12)

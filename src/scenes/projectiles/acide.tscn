@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" path="res://scripts/projectiles/acide.gd" id="1_38dyp"]
 [ext_resource type="Texture2D" path="res://assets/sprites/projectiles/acide.png" id="2_bvbsl"]
+[ext_resource type="Shader" path="res://assets/shaders/fx/plasma.gdshader" id="3_pl"]
+
+[sub_resource type="ShaderMaterial" id="Mat_plasma"]
+shader = ExtResource("3_pl")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eg13o"]
 radius = 3.0
@@ -12,8 +16,17 @@ collision_mask = 3
 script = ExtResource("1_38dyp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=135203528]
+visible = false
 texture = ExtResource("2_bvbsl")
 hframes = 2
+
+[node name="Plasma" type="ColorRect" parent="."]
+material = SubResource("Mat_plasma")
+offset_left = -9.0
+offset_top = -9.0
+offset_right = 9.0
+offset_bottom = 9.0
+mouse_filter = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1198994252]
 shape = SubResource("CircleShape2D_eg13o")

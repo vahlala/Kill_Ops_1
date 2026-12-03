@@ -2,8 +2,10 @@ extends Node2D
 ## Script commun des niveaux.
 ## - place le joueur au marqueur « Depart » ;
 ## - limite la caméra à la zone peinte du TileMapLayer « Sol » ;
-## - F9 (action goto_end) : déverrouille l'arrivée et téléporte juste avant ;
-## - F10 (action win_level) : gagne le niveau tout de suite (niveau suivant) ;
+## - B (action goto_end) : téléporte à l'entrée de l'arène du boss
+##   (ou juste avant l'arrivée si le boss est déjà vaincu). Pas F9 : dans
+##   l'éditeur, F9 suspend le jeu intégré à l'onglet « Jeu » (le jeu semble figé) ;
+## - F10 ou N (action win_level) : gagne le niveau tout de suite (niveau suivant) ;
 ## - point de contrôle : après une mort, le joueur repart de la dernière balise
 ##   et les vagues déjà dépassées ne réapparaissent pas ;
 ## - barre de vie du boss (groupe « Boss ») ; sa mort déverrouille l'arrivée ;
@@ -56,6 +58,12 @@ func _on_level_completed() -> void:
 
 func _on_boss_fight_started(boss: GenericCharacter) -> void:
 	Audio.play_music("boss")
+	# Point de contrôle automatique à l'entrée de l'arène : si on meurt contre
+	# le boss, on recommence le combat, pas tout le niveau.
+	if "arena" in boss:
+		var entry := Vector2(boss.arena.position.x + 40.0, boss.arena.end.y - 64.0)
+		if not GameState.has_checkpoint() or GameState.checkpoint.x < entry.x:
+			GameState.set_checkpoint(entry)
 	if boss_bar:
 		if "boss_name" in boss:
 			boss_bar.get_node("Nom").text = boss.boss_name
@@ -81,6 +89,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("win_level"):
 		GameState.complete_level()
 	elif event.is_action_pressed("goto_end"):
-		arrivee.unlock()
-		player.global_position = arrivee.global_position + Vector2(-48, -16)
+		var boss := get_tree().get_first_node_in_group("Boss")
+		if boss and not boss.is_dead and "arena" in boss:
+			# Entrée de l'arène : le boss se réveille, le combat se joue normalement.
+			player.global_position = Vector2(boss.arena.position.x + 90.0, boss.arena.end.y - 100.0)
+		else:
+			arrivee.unlock()
+			player.global_position = arrivee.global_position + Vector2(-48, -16)
 		player.velocity = Vector2.ZERO

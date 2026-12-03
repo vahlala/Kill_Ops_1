@@ -17,11 +17,41 @@ shader = ExtResource("3_qec6b")
 shader_parameter/flash_color = null
 shader_parameter/flash_modifier = null
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wkj5q"]
-size = Vector2(20, 10)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmyoe"]
+size = Vector2(24, 14)
 
-[sub_resource type="Animation" id="Animation_458a4"]
-length = 0.1
+[sub_resource type="Animation" id="Animation_h1yvv"]
+length = 0.42857142857142855
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.071428575, 0.14285715, 0.21428572, 0.2857143, 0.35714287),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13]
+}
+
+[sub_resource type="Animation" id="Animation_qec6b"]
+length = 0.6666666666666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19, 20, 21, 22, 23]
+}
+
+[sub_resource type="Animation" id="Animation_nuqi3"]
+length = 0.3571428571428571
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -30,19 +60,21 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.071428575, 0.14285715, 0.21428572, 0.2857143),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1]
+"values": [0, 1, 2, 3, 4]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_jephx"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ib1gv"]
 _data = {
-&"Fly": SubResource("Animation_458a4")
+&"Attack": SubResource("Animation_h1yvv"),
+&"Dead": SubResource("Animation_qec6b"),
+&"Fly": SubResource("Animation_nuqi3")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6kx2"]
-size = Vector2(20, 12)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ge6xo"]
+size = Vector2(26, 16)
 
 [node name="Cracheur" type="CharacterBody2D" unique_id=102769119]
 collision_layer = 4
@@ -54,17 +86,18 @@ max_hp = 4
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1372304251]
 material = SubResource("ShaderMaterial_qp7gs")
 texture = ExtResource("4_nuqi3")
-hframes = 2
+offset = Vector2(0, -4)
+hframes = 8
+vframes = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2134645344]
-position = Vector2(0, 1)
-shape = SubResource("RectangleShape2D_wkj5q")
+shape = SubResource("RectangleShape2D_fmyoe")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1548986160]
-libraries/ = SubResource("AnimationLibrary_jephx")
+libraries/ = SubResource("AnimationLibrary_ib1gv")
 
 [node name="Mouth" type="Marker2D" parent="." unique_id=396754290]
-position = Vector2(13, 3)
+position = Vector2(14, 6)
 
 [node name="Sight" type="RayCast2D" parent="." unique_id=43512703]
 position = Vector2(13, 3)
@@ -74,8 +107,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1962649771]
-position = Vector2(0, 1)
-shape = SubResource("RectangleShape2D_s6kx2")
+shape = SubResource("RectangleShape2D_ge6xo")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1509730275 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("5_ib1gv")

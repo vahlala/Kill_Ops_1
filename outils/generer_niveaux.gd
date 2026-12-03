@@ -65,6 +65,8 @@ var rng := RandomNumberGenerator.new()
 var heights: Array[int] = []          # rangée du haut du sol par colonne, -1 = trou
 var platforms: Array = []             # [x0, longueur, rangée]
 var water_cols: Array[int] = []
+var torches: Array[Vector2] = []       # pieds des torches (px)
+var vines: Array[Vector2] = []         # haut des lianes (px)
 
 
 func _initialize() -> void:
@@ -182,16 +184,11 @@ func _paint(sol: TileMapLayer, decor: TileMapLayer, front: TileMapLayer, cfg: Di
 			if i == 0: part = 0
 			if i == p[1] - 1: part = 2
 			sol.set_cell(Vector2i(p[0] + i, p[2]), 0, Vector2i(pk * 3 + part, PLATFORM_ROW))
-		if cfg.decor != "temple" and rng.randf() < 0.6:     # liane sous la plateforme
+		if cfg.decor != "temple" and rng.randf() < 0.7:     # liane (shader) sous la plateforme
 			var vx: int = p[0] + rng.randi_range(0, p[1] - 1)
-			for j in 3:
-				if not solid.has(Vector2i(vx, p[2] + 1 + j)):
-					front.set_cell(Vector2i(vx, p[2] + 1 + j), 0, DECOR.liane[j])
-	# eau au fond des trous (devant le joueur : il « coule » dedans)
+			vines.append(Vector2(vx * 16, (p[2] + 1) * 16 - 2))
+	# nénuphars sur l'eau (l'eau elle-même est un shader, voir _build_ambiance)
 	for x in water_cols:
-		front.set_cell(Vector2i(x, 22), 0, WATER_SURFACE)
-		front.set_cell(Vector2i(x, 23), 0, WATER_BODY)
-		front.set_cell(Vector2i(x, 24), 0, WATER_BODY)
 		if rng.randf() < 0.2:
 			front.set_cell(Vector2i(x, 21), 0, DECOR.nenuphar)
 	_place_decor(decor, front, solid, cfg)
@@ -242,11 +239,10 @@ func _place_decor(decor: TileMapLayer, front: TileMapLayer, solid: Dictionary, c
 				small = ["caisse", "barbele", "os"]
 			var pick: String = small[rng.randi_range(0, small.size() - 1)]
 			if pick == "torche":
-				decor.set_cell(Vector2i(x, above), 0, DECOR.torche[1])
-				decor.set_cell(Vector2i(x, above - 1), 0, DECOR.torche[0])
+				torches.append(Vector2(x * 16 + 8, h * 16))
 			else:
 				decor.set_cell(Vector2i(x, above), 0, DECOR[pick])
-		elif roll < 0.75 and theme != "temple":               # végétation devant
+		elif roll < 0.8 and (theme != "temple" or rng.randf() < 0.25):   # végétation (vent)
 			var plants: Array = DECOR.touffe + DECOR.fougere
 			if _free(solid, front, Vector2i(x, above)):
 				front.set_cell(Vector2i(x, above), 0, plants[rng.randi_range(0, plants.size() - 1)])
@@ -294,7 +290,13 @@ func _build_level(cfg: Dictionary) -> void:
 	front.tile_set = tileset
 	front.collision_enabled = false
 	front.z_index = 10
+	var wind := ShaderMaterial.new()                 # plantes qui ondulent au vent
+	wind.shader = load("res://assets/shaders/vent.gdshader")
+	front.material = wind
+	torches.clear()
+	vines.clear()
 	_paint(sol, decor, front, cfg)
+	_build_ambiance(root, cfg)
 
 	# --- objets à ramasser
 	var objets := _add(root, Node2D.new(), "Objets")
@@ -408,6 +410,133 @@ func _build_level(cfg: Dictionary) -> void:
 	print("%s : %s  (%d colonnes, %d vagues, %d objets, arène x=%d)" % [cfg.file, error_string(err),
 			length, w_index, p_index, arena_x0 * 16])
 	root.free()
+
+
+# ============================================================ ambiance en shaders
+func _build_ambiance(root: Node, cfg: Dictionary) -> void:
+	var theme: String = cfg.decor
+	var back := _add(root, Node2D.new(), "AmbianceFond") as Node2D     # derrière le sol
+	back.z_index = -1
+	var props := _add(root, Node2D.new(), "Accessoires")               # torches, lianes
+	var front := _add(root, Node2D.new(), "AmbianceDevant") as Node2D  # eau, brume, rayons, particules
+	front.z_index = 9
+
+	# eau : un rectangle par trou rempli d'eau
+	var gaps := _water_gaps()
+	var water_shader: Shader = load("res://assets/shaders/eau.gdshader")
+	var mist_shader: Shader = load("res://assets/shaders/brume.gdshader")
+	var fall_shader: Shader = load("res://assets/shaders/cascade.gdshader")
+	for i in gaps.size():
+		var g: Vector2i = gaps[i]
+		var w := (g.y - g.x + 1) * 16 + 2
+		var eau := _rect(front, "Eau_%d" % (i + 1), Vector2(g.x * 16 - 1, 22 * 16 - 4), Vector2(w, 76), water_shader)
+		eau.material.set_shader_parameter("rect_size", Vector2(w, 76))
+		eau.z_index = 1
+		var mist := _rect(front, "Brume_%d" % (i + 1), Vector2(g.x * 16 - 24, 22 * 16 - 34), Vector2(w + 48, 44), mist_shader)
+		mist.z_index = 2
+		if i % 2 == 0 and g.y - g.x >= 5:                  # cascade lointaine qui tombe dans la rivière
+			var cx := (g.x + g.y) * 8.0
+			_rect(back, "Cascade_%d" % (i + 1), Vector2(cx - 12, 90), Vector2(24, 22 * 16 - 86), fall_shader)
+
+	# torches (temple)
+	var torch_scene: PackedScene = load("res://scenes/decor/torche.tscn")
+	for i in torches.size():
+		var torch := _instance(props, torch_scene, "Torche_%d" % (i + 1))
+		torch.position = torches[i]
+
+	# lianes qui se balancent
+	var vine_scene: PackedScene = load("res://scenes/decor/liane.tscn")
+	for i in vines.size():
+		var vine := _instance(props, vine_scene, "Liane_%d" % (i + 1))
+		vine.position = vines[i]
+
+	# rayons de soleil à travers le feuillage
+	if theme != "canyon":
+		var ray_shader: Shader = load("res://assets/shaders/rayons.gdshader")
+		var x := 30
+		var n := 1
+		while x < cfg.length - 10:
+			var ray := _rect(front, "Rayons_%d" % n, Vector2(x * 16 - 60, 96), Vector2(170, 250), ray_shader)
+			ray.material.set_shader_parameter("seed", rng.randf() * 50.0)
+			ray.material.set_shader_parameter("color", Color(1, 0.95, 0.75) if theme == "ruines" else Color(1, 0.85, 0.55))
+			x += rng.randi_range(38, 56)
+			n += 1
+
+	# particules : lucioles (ruines, canyon), feuilles (ruines), poussière dorée (temple)
+	var glow: Texture2D = load("res://assets/sprites/fx/lueur.png")
+	var leaf: Texture2D = load("res://assets/sprites/fx/feuille.png")
+	var region := 0
+	for x0 in range(0, cfg.length, 40):
+		var center := Vector2((x0 + 20) * 16, (top_y(x0 + 20) - 50.0))
+		if theme == "temple":
+			_particles(front, "Poussiere_%d" % region, center, glow, Color(1, 0.9, 0.6, 0.7), 14, Vector2(320, 70), 6.0, 0.10, true)
+		else:
+			_particles(front, "Lucioles_%d" % region, center, glow, Color(0.85, 1, 0.45), 12, Vector2(320, 60), 4.0, 0.22, true)
+		if theme == "ruines" and region % 2 == 0:
+			var leaves := _particles(front, "Feuilles_%d" % region, Vector2(center.x, 100), leaf, Color(1, 1, 1), 8, Vector2(320, 10), 7.0, 1.0, false)
+			leaves.gravity = Vector2(-6, 18)
+			leaves.angular_velocity_min = -120.0
+			leaves.angular_velocity_max = 120.0
+		region += 1
+
+
+func _water_gaps() -> Array:
+	var out := []
+	var start := -1
+	var last := -10
+	for x in water_cols:
+		if x != last + 1:
+			if start >= 0:
+				out.append(Vector2i(start, last))
+			start = x
+		last = x
+	if start >= 0:
+		out.append(Vector2i(start, last))
+	return out
+
+
+func _rect(parent: Node, node_name: String, pos: Vector2, size: Vector2, shader: Shader) -> ColorRect:
+	var rect := ColorRect.new()
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	rect.material = mat
+	_add(parent, rect, node_name)
+	rect.position = pos
+	rect.size = size
+	return rect
+
+
+func _particles(parent: Node, node_name: String, pos: Vector2, tex: Texture2D, color: Color, amount: int,
+		extents: Vector2, life: float, size: float, additive: bool) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	_add(parent, p, node_name)
+	p.position = pos
+	p.amount = amount
+	p.lifetime = life
+	p.preprocess = life
+	p.texture = tex
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = extents
+	p.direction = Vector2(0, -1)
+	p.spread = 180.0
+	p.gravity = Vector2.ZERO
+	p.initial_velocity_min = 3.0
+	p.initial_velocity_max = 10.0
+	p.scale_amount_min = size * 0.7
+	p.scale_amount_max = size * 1.2
+	p.color = color
+	var ramp := Gradient.new()                      # apparaît, brille, s'éteint
+	ramp.set_color(0, Color(1, 1, 1, 0))
+	ramp.set_color(1, Color(1, 1, 1, 0))
+	ramp.add_point(0.25, Color(1, 1, 1, 1))
+	ramp.add_point(0.75, Color(1, 1, 1, 0.8))
+	p.color_ramp = ramp
+	if additive:
+		var mat := CanvasItemMaterial.new()
+		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		p.material = mat
+	return p
 
 
 func _nearest_ground(x: int) -> int:

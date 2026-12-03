@@ -54,6 +54,13 @@ func play_animation(anim_name: String) -> void:
 			anim_player.play(anim_name)
 
 
+## Joue une animation une seule fois, puis enchaîne sur `then` (ex. attaque puis vol).
+func play_once(anim_name: String, then: String) -> void:
+	if anim_player and anim_player.has_animation(anim_name):
+		anim_player.play(anim_name)
+		anim_player.queue(then)
+
+
 ## Inflige des dégâts avec un recul optionnel.
 func take_damage(amount: int, knockback: Vector2 = Vector2.ZERO) -> void:
 	if is_dead:

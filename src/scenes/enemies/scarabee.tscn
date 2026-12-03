@@ -14,33 +14,14 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sc"]
 resource_local_to_scene = true
 shader = ExtResource("3_bl")
+shader_parameter/flash_color = null
+shader_parameter/flash_modifier = null
 
-[sub_resource type="RectangleShape2D" id="Rect_body"]
-size = Vector2(44, 22)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ioved"]
+size = Vector2(60, 30)
 
-[sub_resource type="RectangleShape2D" id="Rect_hit"]
-size = Vector2(48, 24)
-
-[sub_resource type="Animation" id="Anim_idle"]
-resource_name = &"Idle"
-length = 0.1
-loop_mode = 0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Anim_walk"]
-resource_name = &"Walk"
-length = 0.48
+[sub_resource type="Animation" id="Animation_ok77f"]
+length = 0.42857142857142855
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -49,16 +30,76 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.0, 0.12, 0.24, 0.36),
+"times": PackedFloat32Array(0, 0.071428575, 0.14285715, 0.21428572, 0.2857143, 0.35714287),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19, 20, 21]
+}
+
+[sub_resource type="Animation" id="Animation_ilsnv"]
+length = 0.8888888888888888
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11111111, 0.22222222, 0.33333334, 0.44444445, 0.5555556, 0.6666667, 0.7777778),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [40, 41, 42, 43, 44, 45, 46, 47]
+}
+
+[sub_resource type="Animation" id="Animation_hnveb"]
+length = 0.6000000000000001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27, 28, 29]
+}
+
+[sub_resource type="Animation" id="Animation_vtij3"]
+length = 0.3333333333333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [32, 33, 34, 35]
+}
+
+[sub_resource type="Animation" id="Animation_8yv21"]
+length = 0.6666666666666666
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3]
 }
 
-[sub_resource type="Animation" id="Anim_charge"]
-resource_name = &"Charge"
-length = 0.1
-loop_mode = 0
+[sub_resource type="Animation" id="Animation_svrui"]
+length = 0.6000000000000001
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -66,81 +107,71 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [4]
+"values": [8, 9, 10, 11, 12, 13]
 }
 
-[sub_resource type="Animation" id="Anim_fire"]
-resource_name = &"Fire"
-length = 0.1
-loop_mode = 0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [5]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimLib_sc"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dhnwo"]
 _data = {
-&"Charge": SubResource("Anim_charge"),
-&"Fire": SubResource("Anim_fire"),
-&"Idle": SubResource("Anim_idle"),
-&"Walk": SubResource("Anim_walk")
+&"Charge": SubResource("Animation_ok77f"),
+&"Dead": SubResource("Animation_ilsnv"),
+&"Fire": SubResource("Animation_hnveb"),
+&"Hurt": SubResource("Animation_vtij3"),
+&"Idle": SubResource("Animation_8yv21"),
+&"Walk": SubResource("Animation_svrui")
 }
 
-[node name="Scarabee" type="CharacterBody2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c64r8"]
+size = Vector2(64, 32)
+
+[node name="Scarabee" type="CharacterBody2D" unique_id=1576144679]
 collision_layer = 4
 script = ExtResource("1_sc")
 plasma_scene = ExtResource("2_ac")
 max_hp = 40
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=890833172]
 material = SubResource("ShaderMaterial_sc")
 texture = ExtResource("4_tx")
-hframes = 6
+offset = Vector2(0, -13)
+hframes = 8
+vframes = 6
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 6)
-shape = SubResource("Rect_body")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1080332274]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_ioved")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries/ = SubResource("AnimLib_sc")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=426058127]
+libraries/ = SubResource("AnimationLibrary_dhnwo")
 
-[node name="Mouth" type="Marker2D" parent="."]
-position = Vector2(30, 8)
+[node name="Mouth" type="Marker2D" parent="." unique_id=775463057]
+position = Vector2(36, -6)
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=754714008]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(0, 6)
-shape = SubResource("Rect_hit")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=258501212]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_c64r8")
 
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=177837030 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("5_sm")
 initial_state = NodePath("Sleep")
 
-[node name="Sleep" type="Node" parent="StateMachine"]
+[node name="Sleep" type="Node" parent="StateMachine" unique_id=1015100233]
 script = ExtResource("6_sl")
 
-[node name="Advance" type="Node" parent="StateMachine"]
+[node name="Advance" type="Node" parent="StateMachine" unique_id=1166224230]
 script = ExtResource("7_ad")
 
-[node name="Charge" type="Node" parent="StateMachine"]
+[node name="Charge" type="Node" parent="StateMachine" unique_id=1290286915]
 script = ExtResource("8_ch")
 
-[node name="Fire" type="Node" parent="StateMachine"]
+[node name="Fire" type="Node" parent="StateMachine" unique_id=1849647938]
 script = ExtResource("9_fi")
 
-[node name="Dead" type="Node" parent="StateMachine"]
+[node name="Dead" type="Node" parent="StateMachine" unique_id=2114372100]
 script = ExtResource("10_de")

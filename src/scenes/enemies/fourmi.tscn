@@ -18,8 +18,8 @@ shader_parameter/flash_modifier = null
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lfqgr"]
 size = Vector2(32, 20)
 
-[sub_resource type="Animation" id="Animation_vvx0f"]
-length = 0.24
+[sub_resource type="Animation" id="Animation_1po2q"]
+length = 0.3333333333333333
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -28,44 +28,44 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06, 0.12, 0.18),
+"times": PackedFloat32Array(0, 0.055555556, 0.11111111, 0.16666667, 0.22222222, 0.2777778),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13]
+}
+
+[sub_resource type="Animation" id="Animation_l4p34"]
+length = 0.6666666666666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27, 28, 29, 30, 31]
+}
+
+[sub_resource type="Animation" id="Animation_1fxtx"]
+length = 0.3333333333333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3]
+"values": [16, 17, 18, 19]
 }
 
-[sub_resource type="Animation" id="Animation_o7c60"]
-length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [4]
-}
-
-[sub_resource type="Animation" id="Animation_qxqgd"]
-length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_lrvml"]
-length = 0.6
+[sub_resource type="Animation" id="Animation_8p7fj"]
+length = 0.6000000000000001
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -74,18 +74,18 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3]
+"values": [0, 1, 2, 3, 4, 5]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_b5f1v"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o7e6q"]
 _data = {
-&"Charge": SubResource("Animation_vvx0f"),
-&"Dead": SubResource("Animation_o7c60"),
-&"Hurt": SubResource("Animation_qxqgd"),
-&"Walk": SubResource("Animation_lrvml")
+&"Charge": SubResource("Animation_1po2q"),
+&"Dead": SubResource("Animation_l4p34"),
+&"Hurt": SubResource("Animation_1fxtx"),
+&"Walk": SubResource("Animation_8p7fj")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y2imy"]
@@ -100,14 +100,16 @@ max_hp = 3
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=30840437]
 material = SubResource("ShaderMaterial_37ig5")
 texture = ExtResource("3_1fxtx")
-hframes = 5
+offset = Vector2(0, -4)
+hframes = 8
+vframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1008782266]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_lfqgr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=993441831]
-libraries/ = SubResource("AnimationLibrary_b5f1v")
+libraries/ = SubResource("AnimationLibrary_o7e6q")
 
 [node name="FloorDetector" type="RayCast2D" parent="." unique_id=1821410515]
 position = Vector2(18, 0)

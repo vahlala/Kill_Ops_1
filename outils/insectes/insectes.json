@@ -1,0 +1,298 @@
+{
+ "reine": {
+  "texture": "reine.png",
+  "cell": [
+   168,
+   88
+  ],
+  "hframes": 8,
+  "vframes": 6,
+  "baseline": 82,
+  "animations": {
+   "Fly": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "fps": 12,
+    "loop": true
+   },
+   "Dive": {
+    "frames": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "fps": 12,
+    "loop": true
+   },
+   "Attack": {
+    "frames": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "Summon": {
+    "frames": [
+     24,
+     25,
+     26,
+     27,
+     28
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "Hurt": {
+    "frames": [
+     32,
+     33,
+     34,
+     35
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "Dead": {
+    "frames": [
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ],
+    "fps": 9,
+    "loop": false
+   }
+  }
+ },
+ "scarabee": {
+  "texture": "scarabee.png",
+  "cell": [
+   136,
+   72
+  ],
+  "hframes": 8,
+  "vframes": 6,
+  "baseline": 66,
+  "animations": {
+   "Idle": {
+    "frames": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "Walk": {
+    "frames": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "fps": 10,
+    "loop": true
+   },
+   "Charge": {
+    "frames": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "fps": 14,
+    "loop": true
+   },
+   "Fire": {
+    "frames": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "Hurt": {
+    "frames": [
+     32,
+     33,
+     34,
+     35
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "Dead": {
+    "frames": [
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ],
+    "fps": 9,
+    "loop": false
+   }
+  }
+ },
+ "fourmi": {
+  "texture": "fourmi.png",
+  "cell": [
+   72,
+   40
+  ],
+  "hframes": 8,
+  "vframes": 4,
+  "baseline": 36,
+  "animations": {
+   "Walk": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "fps": 10,
+    "loop": true
+   },
+   "Charge": {
+    "frames": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "fps": 18,
+    "loop": true
+   },
+   "Hurt": {
+    "frames": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "Dead": {
+    "frames": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "fps": 12,
+    "loop": false
+   }
+  }
+ },
+ "cracheur": {
+  "texture": "cracheur.png",
+  "cell": [
+   80,
+   44
+  ],
+  "hframes": 8,
+  "vframes": 3,
+  "baseline": 40,
+  "animations": {
+   "Fly": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "fps": 14,
+    "loop": true
+   },
+   "Attack": {
+    "frames": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "fps": 14,
+    "loop": false
+   },
+   "Dead": {
+    "frames": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "fps": 12,
+    "loop": false
+   }
+  }
+ },
+ "criquet": {
+  "texture": "criquet.png",
+  "cell": [
+   28,
+   22
+  ],
+  "hframes": 5,
+  "vframes": 1,
+  "baseline": 20,
+  "animations": {
+   "Fly": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "fps": 16,
+    "loop": true
+   }
+  }
+ }
+}

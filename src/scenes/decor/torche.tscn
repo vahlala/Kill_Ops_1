@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/torche.gd" id="1_to"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/torche_support.png" id="2_su"]
+[ext_resource type="Shader" path="res://assets/shaders/flamme.gdshader" id="3_fl"]
+[ext_resource type="Shader" path="res://assets/shaders/halo.gdshader" id="4_ha"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/lueur.png" id="5_lu"]
+
+[sub_resource type="ShaderMaterial" id="Mat_flamme"]
+shader = ExtResource("3_fl")
+
+[sub_resource type="ShaderMaterial" id="Mat_halo"]
+shader = ExtResource("4_ha")
+shader_parameter/color = Color(1, 0.55, 0.18, 1)
+shader_parameter/strength = 0.45
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Grad_braise"]
+colors = PackedColorArray(1, 0.85, 0.4, 1, 1, 0.35, 0.05, 0)
+
+[node name="Torche" type="Node2D"]
+script = ExtResource("1_to")
+
+[node name="Halo" type="ColorRect" parent="."]
+material = SubResource("Mat_halo")
+offset_left = -40.0
+offset_top = -62.0
+offset_right = 40.0
+offset_bottom = 18.0
+mouse_filter = 2
+
+[node name="Support" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2_su")
+
+[node name="Flamme" type="ColorRect" parent="."]
+material = SubResource("Mat_flamme")
+offset_left = -6.0
+offset_top = -34.0
+offset_right = 6.0
+offset_bottom = -15.0
+mouse_filter = 2
+
+[node name="Braises" type="CPUParticles2D" parent="."]
+material = SubResource("Mat_add")
+position = Vector2(0, -24)
+amount = 6
+lifetime = 1.2
+texture = ExtResource("5_lu")
+emission_shape = 3
+emission_rect_extents = Vector2(3, 2)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 8.0
+initial_velocity_max = 18.0
+scale_amount_min = 0.12
+scale_amount_max = 0.22
+color_ramp = SubResource("Grad_braise")

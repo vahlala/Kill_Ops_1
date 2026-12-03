@@ -2,6 +2,18 @@
 
 [ext_resource type="Script" path="res://scripts/objects/pickup.gd" id="1_ug66n"]
 [ext_resource type="Texture2D" path="res://assets/sprites/weapons/weapons.png" id="2_7p3uj"]
+[ext_resource type="Shader" path="res://assets/shaders/lueur_objet.gdshader" id="3_lu"]
+[ext_resource type="Shader" path="res://assets/shaders/halo.gdshader" id="4_ha"]
+
+[sub_resource type="ShaderMaterial" id="Mat_lueur"]
+shader = ExtResource("3_lu")
+
+[sub_resource type="ShaderMaterial" id="Mat_halo"]
+shader = ExtResource("4_ha")
+shader_parameter/color = Color(1, 0.9, 0.45, 1)
+shader_parameter/strength = 0.35
+shader_parameter/pulse_speed = 4.0
+shader_parameter/pulse_amount = 0.3
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jp2o4"]
 size = Vector2(16, 16)
@@ -11,7 +23,16 @@ collision_layer = 32
 collision_mask = 2
 script = ExtResource("1_ug66n")
 
+[node name="Halo" type="ColorRect" parent="."]
+material = SubResource("Mat_halo")
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1261682306]
+material = SubResource("Mat_lueur")
 texture = ExtResource("2_7p3uj")
 region_enabled = true
 region_rect = Rect2(177, 112, 14, 16)
