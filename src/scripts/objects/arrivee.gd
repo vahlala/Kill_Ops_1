@@ -1,7 +1,5 @@
 class_name Arrivee
 extends Area2D
-## Point d'arrivée du niveau : le joueur qui le touche termine la mission.
-## Verrouillé (invisible et inactif) tant que le boss n'est pas vaincu.
 
 @export var locked: bool = false
 
