@@ -10,6 +10,7 @@ extends GenericCharacter
 signal fight_started
 signal phase_changed(phase: int)
 
+@export var boss_name: String = "REINE MÉCANIQUE"
 @export var acid_scene: PackedScene
 @export var essaim_scene: PackedScene
 @export var arena: Rect2 = Rect2(2464, 96, 736, 288)   # zone de combat, caméra verrouillée dessus

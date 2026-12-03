@@ -5,7 +5,6 @@ extends Control
 ## Puis Redémarrer (nouvelle partie), Menu principal ou Quitter.
 
 const MENU := "res://scenes/ui/menu_principal.tscn"
-const LEVEL := "res://scenes/levels/niveau_1.tscn"
 
 @onready var title: Label = $Titre
 @onready var subtitle: Label = $SousTitre
@@ -106,8 +105,7 @@ func _confirm() -> void:
 
 
 func _restart() -> void:
-	GameState.reset()
-	get_tree().change_scene_to_file(LEVEL)
+	GameState.start_new_game()
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -17,14 +17,16 @@ const CONTROLS := [
 
 ## [texture, région, nom, description]
 const ENEMIES := [
-	["res://assets/sprites/enemies/fourmi.png", Rect2(0, 0, 48, 24), "Fourmi soldat",
-		"Patrouille et charge dès qu'elle te voit. 3 balles."],
-	["res://assets/sprites/enemies/criquet.png", Rect2(0, 0, 20, 14), "Essaim de criquets",
+	["res://assets/sprites/enemies/fourmi.png", Rect2(0, 0, 48, 24), "Fourmi blindée",
+		"Robot qui patrouille et charge dès qu'il te voit. 3 balles."],
+	["res://assets/sprites/enemies/criquet.png", Rect2(0, 0, 20, 14), "Essaim de drones-criquets",
 		"Nuée rapide qui fond sur toi et esquive les tirs. 1 balle chacun."],
-	["res://assets/sprites/enemies/cracheur.png", Rect2(0, 0, 28, 20), "Guêpe cracheuse",
-		"Garde ses distances et crache de l'acide. Saute pour l'éviter."],
-	["res://assets/sprites/enemies/reine.png", Rect2(0, 0, 64, 48), "La Reine",
-		"Boss final en 3 phases : acide, nuées, puis piqués. Vise vers le haut !"],
+	["res://assets/sprites/enemies/cracheur.png", Rect2(0, 0, 28, 20), "Guêpe canon",
+		"Garde ses distances et tire du plasma. Saute pour l'éviter."],
+	["res://assets/sprites/enemies/scarabee.png", Rect2(0, 0, 64, 40), "Scarabée blindé (niveaux 1 et 2)",
+		"Mini-boss : fonce sur toi (saute par-dessus !) et crache du plasma."],
+	["res://assets/sprites/enemies/reine.png", Rect2(0, 0, 64, 48), "Reine mécanique (niveau 3)",
+		"Boss final en 3 phases : plasma, nuées, puis piqués. Vise vers le haut !"],
 ]
 
 const ITEMS := [
@@ -79,7 +81,7 @@ func _back() -> void:
 #region Construction des pages
 func _build_goal_page() -> Control:
 	var page := _page_root("MISSION")
-	var goal := _text("Des insectes géants envahissent la Terre. Traverse la jungle, élimine les insectes, ramasse armes et soins, puis abats la Reine pour sauver la planète.", Vector2(0, 14), Vector2(320, 30), 8, true)
+	var goal := _text("Des insectes robots envahissent la Terre. Traverse 3 niveaux (ruines, canyon, temple), touche les balises pour sauvegarder ta progression, puis détruis la Reine mécanique.", Vector2(0, 14), Vector2(320, 30), 8, true)
 	page.add_child(goal)
 	page.add_child(_text("CONTRÔLES", Vector2(0, 50), Vector2(320, 10), 8, false, Color(1, 0.85, 0.3)))
 	var y := 62.0
@@ -94,14 +96,14 @@ func _build_goal_page() -> Control:
 
 
 func _build_enemies_page() -> Control:
-	var page := _page_root("LES INSECTES")
+	var page := _page_root("LES INSECTES ROBOTS")
 	var y := 14.0
 	for e in ENEMIES:
 		var icon := _icon(load(e[0]), e[1], Vector2(0, y), Vector2(40, 24))
 		page.add_child(icon)
 		page.add_child(_text(e[2], Vector2(46, y), Vector2(270, 10), 8, false, Color(1, 0.85, 0.3)))
 		page.add_child(_text(e[3], Vector2(46, y + 9), Vector2(274, 18), 8, true))
-		y += 30.0
+		y += 26.0
 	return page
 
 

@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/scarabee/scarabee.gd" id="1_sc"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/acide.tscn" id="2_ac"]
+[ext_resource type="Shader" path="res://assets/shaders/blink.gdshader" id="3_bl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/scarabee.png" id="4_tx"]
+[ext_resource type="Script" path="res://scripts/core/state_machine.gd" id="5_sm"]
+[ext_resource type="Script" path="res://scripts/enemies/scarabee/states/scarabee_sleep.gd" id="6_sl"]
+[ext_resource type="Script" path="res://scripts/enemies/scarabee/states/scarabee_advance.gd" id="7_ad"]
+[ext_resource type="Script" path="res://scripts/enemies/scarabee/states/scarabee_charge.gd" id="8_ch"]
+[ext_resource type="Script" path="res://scripts/enemies/scarabee/states/scarabee_fire.gd" id="9_fi"]
+[ext_resource type="Script" path="res://scripts/enemies/scarabee/states/scarabee_dead.gd" id="10_de"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sc"]
+resource_local_to_scene = true
+shader = ExtResource("3_bl")
+
+[sub_resource type="RectangleShape2D" id="Rect_body"]
+size = Vector2(44, 22)
+
+[sub_resource type="RectangleShape2D" id="Rect_hit"]
+size = Vector2(48, 24)
+
+[sub_resource type="Animation" id="Anim_idle"]
+resource_name = &"Idle"
+length = 0.1
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Anim_walk"]
+resource_name = &"Walk"
+length = 0.48
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.12, 0.24, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Anim_charge"]
+resource_name = &"Charge"
+length = 0.1
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Anim_fire"]
+resource_name = &"Fire"
+length = 0.1
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_sc"]
+_data = {
+&"Charge": SubResource("Anim_charge"),
+&"Fire": SubResource("Anim_fire"),
+&"Idle": SubResource("Anim_idle"),
+&"Walk": SubResource("Anim_walk")
+}
+
+[node name="Scarabee" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_sc")
+plasma_scene = ExtResource("2_ac")
+max_hp = 40
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_sc")
+texture = ExtResource("4_tx")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("Rect_body")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimLib_sc")
+
+[node name="Mouth" type="Marker2D" parent="."]
+position = Vector2(30, 8)
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 6)
+shape = SubResource("Rect_hit")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("5_sm")
+initial_state = NodePath("Sleep")
+
+[node name="Sleep" type="Node" parent="StateMachine"]
+script = ExtResource("6_sl")
+
+[node name="Advance" type="Node" parent="StateMachine"]
+script = ExtResource("7_ad")
+
+[node name="Charge" type="Node" parent="StateMachine"]
+script = ExtResource("8_ch")
+
+[node name="Fire" type="Node" parent="StateMachine"]
+script = ExtResource("9_fi")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("10_de")

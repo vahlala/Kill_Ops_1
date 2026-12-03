@@ -36,8 +36,7 @@ func _process(delta: float) -> void:
 func _on_button_pressed(button_name: String) -> void:
 	match button_name:
 		"Jouer":
-			GameState.reset()                     # nouvelle partie : vies et score à zéro
-			get_tree().change_scene_to_file(SCENES["Jouer"])
+			GameState.start_new_game()            # vies et score à zéro, puis intro du niveau 1
 		"Quitter":
 			get_tree().quit()
 		_:

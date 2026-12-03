@@ -1,6 +1,10 @@
 extends Node
-## État global de la partie (autoload GameState) : vies, score et difficulté.
-## Il survit aux rechargements de scène, contrairement au joueur.
+## État global de la partie (autoload GameState) : vies, score, difficulté,
+## niveau en cours et point de contrôle. Il survit aux rechargements de scène,
+## contrairement au joueur.
+##
+## Déroulement : start_new_game() -> intro du niveau 1 -> niveau 1 -> arrivée
+## -> intro du niveau 2 -> ... -> après le niveau 3, scène de fin gagnante.
 
 signal lives_changed(lives: int)
 signal score_changed(score: int)
@@ -18,6 +22,17 @@ const DIFFICULTY_SETTINGS := {
 }
 
 const END_SCENE := "res://scenes/ui/fin_partie.tscn"
+const INTRO_SCENE := "res://scenes/ui/intro_niveau.tscn"
+## Les 3 niveaux, dans l'ordre, avec leur titre (affiché par l'intro et le HUD).
+const LEVELS := [
+	{"scene": "res://scenes/levels/niveau_1.tscn", "title": "Les ruines oubliées",
+		"video": "res://assets/videos/intro_1.ogv"},
+	{"scene": "res://scenes/levels/niveau_2.tscn", "title": "La rivière du canyon",
+		"video": "res://assets/videos/intro_2.ogv"},
+	{"scene": "res://scenes/levels/niveau_3.tscn", "title": "Le cœur du temple",
+		"video": "res://assets/videos/intro_3.ogv"},
+]
+const NO_CHECKPOINT := Vector2(INF, INF)
 
 @export var starting_lives: int = 3
 @export var respawn_delay: float = 2.0   # le temps de voir l'animation de mort
@@ -29,6 +44,8 @@ var score: int = 0
 var difficulty: Difficulty = Difficulty.NORMAL   # n'est PAS remise à zéro par reset()
 var last_game_won: bool = false                  # lu par la scène de fin
 var lives_bonus: int = 0
+var current_level: int = 0                       # index dans LEVELS (0 = niveau 1)
+var checkpoint: Vector2 = NO_CHECKPOINT          # dernière balise touchée dans ce niveau
 var _just_respawned: bool = false
 var _level_done: bool = false                    # arrivée touchée : plus de mort possible
 
@@ -43,8 +60,41 @@ func reset() -> void:
 	score = 0
 	lives_bonus = 0
 	_level_done = false
+	current_level = 0
+	checkpoint = NO_CHECKPOINT
 	lives_changed.emit(lives)
 	score_changed.emit(score)
+
+
+## Menu « Jouer » ou « Redémarrer » : nouvelle partie, en commençant par l'intro du niveau 1.
+func start_new_game() -> void:
+	reset()
+	go_to_level(0)
+
+
+## Passe par la vidéo d'intro du niveau, qui charge ensuite le niveau lui-même.
+func go_to_level(index: int) -> void:
+	current_level = index
+	checkpoint = NO_CHECKPOINT
+	_level_done = false
+	get_tree().paused = false
+	get_tree().change_scene_to_file(INTRO_SCENE)
+
+
+func get_level_info() -> Dictionary:
+	return LEVELS[current_level]
+
+
+func is_last_level() -> bool:
+	return current_level >= LEVELS.size() - 1
+
+
+func has_checkpoint() -> bool:
+	return checkpoint != NO_CHECKPOINT
+
+
+func set_checkpoint(position: Vector2) -> void:
+	checkpoint = position
 
 
 func get_difficulty_settings() -> Dictionary:
@@ -78,14 +128,18 @@ func on_player_died() -> void:
 		end_game(false)
 
 
-## Appelé par l'arrivée du niveau : on laisse lire le message, puis fin gagnante.
+## Appelé par l'arrivée du niveau (ou F10) : on laisse lire le message,
+## puis niveau suivant, ou fin gagnante après le dernier niveau.
 func complete_level() -> void:
 	if _level_done:
 		return
 	_level_done = true
 	level_completed.emit()
 	await get_tree().create_timer(victory_delay, false).timeout
-	end_game(true)
+	if is_last_level():
+		end_game(true)
+	else:
+		go_to_level(current_level + 1)
 
 
 ## Fin de partie : bonus de vies en cas de victoire, puis scène de fin.

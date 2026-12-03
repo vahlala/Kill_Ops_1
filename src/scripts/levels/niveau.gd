@@ -3,8 +3,11 @@ extends Node2D
 ## - place le joueur au marqueur « Depart » ;
 ## - limite la caméra à la zone peinte du TileMapLayer « Sol » ;
 ## - F9 (action goto_end) : déverrouille l'arrivée et téléporte juste avant ;
+## - F10 (action win_level) : gagne le niveau tout de suite (niveau suivant) ;
+## - point de contrôle : après une mort, le joueur repart de la dernière balise
+##   et les vagues déjà dépassées ne réapparaissent pas ;
 ## - barre de vie du boss (groupe « Boss ») ; sa mort déverrouille l'arrivée ;
-## - affiche « MISSION ACCOMPLIE » quand l'arrivée est touchée.
+## - affiche « NIVEAU TERMINÉ » / « MISSION ACCOMPLIE » quand l'arrivée est touchée.
 
 @onready var player: Player = $Player
 @onready var sol: TileMapLayer = $Sol
@@ -17,6 +20,9 @@ extends Node2D
 func _ready() -> void:
 	Audio.play_music("jeu")
 	player.global_position = depart.global_position
+	if GameState.has_checkpoint():
+		player.global_position = GameState.checkpoint + Vector2(0, -16)
+		_skip_cleared_waves(GameState.checkpoint.x)
 
 	var cell := sol.tile_set.tile_size
 	var used := sol.get_used_rect()
@@ -36,14 +42,23 @@ func _ready() -> void:
 		boss.died.connect(_on_boss_died)
 
 
+## Après une mort : les vagues et ennemis laissés derrière la balise ne reviennent pas.
+func _skip_cleared_waves(checkpoint_x: float) -> void:
+	for spawner in find_children("*", "Spawner", true, false):
+		if spawner.global_position.x < checkpoint_x + 120.0:
+			spawner.queue_free()
+
+
 func _on_level_completed() -> void:
-	message.text = "MISSION ACCOMPLIE !"
+	message.text = "MISSION ACCOMPLIE !" if GameState.is_last_level() else "NIVEAU TERMINÉ !"
 	message.show()
 
 
 func _on_boss_fight_started(boss: GenericCharacter) -> void:
 	Audio.play_music("boss")
 	if boss_bar:
+		if "boss_name" in boss:
+			boss_bar.get_node("Nom").text = boss.boss_name
 		var gauge: ProgressBar = boss_bar.get_node("Jauge")
 		gauge.max_value = boss.max_hp
 		gauge.value = boss.hp
@@ -63,7 +78,9 @@ func _on_boss_died() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("goto_end"):
+	if event.is_action_pressed("win_level"):
+		GameState.complete_level()
+	elif event.is_action_pressed("goto_end"):
 		arrivee.unlock()
 		player.global_position = arrivee.global_position + Vector2(-48, -16)
 		player.velocity = Vector2.ZERO

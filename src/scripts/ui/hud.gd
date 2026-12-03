@@ -74,4 +74,5 @@ func _set_score_text(value: int) -> void:
 
 
 func _on_difficulty_changed(difficulty: GameState.Difficulty) -> void:
-	difficulty_label.text = GameState.DIFFICULTY_SETTINGS[difficulty].name
+	difficulty_label.text = "Niveau %d · %s" % [GameState.current_level + 1,
+			GameState.DIFFICULTY_SETTINGS[difficulty].name]
