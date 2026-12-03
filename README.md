@@ -12,7 +12,7 @@ Des insectes géants envahissent la Terre, et tu fais partie de l’unité des f
 
 - Traverser la mission jusqu'à la fin sans perdre toutes ses vies. Une seule attaque suffit à faire perdre une vie.
 - Éliminer les insectes pour faire le meilleur score possible.
-- Libérer les otages pour gagner des armes, des grenades et des points bonus.
+- gagner des armes, des grenades et des points bonus.
 - Vaincre le boss de fin de mission.
 
 ## Contrôles
