@@ -1,12 +1,11 @@
 class_name Bullet
 extends Area2D
-## Balle du joueur : avance tout droit vers sa droite locale (transform.x).
 
 signal finished(bullet: Bullet)
 
-@export var speed: float = 400.0   # px/s
+@export var speed: float = 400.0
 @export var damage: int = 1
-@export var lifetime: float = 2.0  # filet de sécurité : retour au pool après 2 s quoi qu'il arrive
+@export var lifetime: float = 2.0
 
 var _active: bool = false
 var _age: float = 0.0
@@ -26,7 +25,6 @@ func _physics_process(delta: float) -> void:
 		finished.emit(self)
 
 
-## Sort la balle du pool et la lance depuis `pos`, orientée selon `angle`.
 func fire(pos: Vector2, angle: float) -> void:
 	global_position = pos
 	rotation = angle
@@ -37,7 +35,6 @@ func fire(pos: Vector2, angle: float) -> void:
 	set_deferred("monitoring", true)
 
 
-## Met la balle au repos : invisible, immobile, sans collision.
 func deactivate() -> void:
 	_active = false
 	hide()

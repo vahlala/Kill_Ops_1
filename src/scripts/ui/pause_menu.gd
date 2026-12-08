@@ -1,7 +1,4 @@
 extends CanvasLayer
-## Menu de pause. L'action « Pause Play » (P ou Échap) fige tout le jeu
-## avec get_tree().paused : chaque nœud en mode « Inherit » s'arrête.
-## Ce menu est en mode « Always » : c'est lui qui continue de répondre.
 
 const MENU := "res://scenes/ui/menu_principal.tscn"
 const CONFIGURATION := preload("res://scenes/ui/configuration.tscn")
@@ -22,7 +19,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _config:
-		return                                  # l'écran de configuration a la main
+		return
 	if event.is_action_pressed("Pause Play"):
 		get_viewport().set_input_as_handled()
 		if panel.visible:
@@ -75,5 +72,5 @@ func _on_configuration_closed() -> void:
 
 
 func _go_to_menu() -> void:
-	get_tree().paused = false           # sinon le menu principal serait figé lui aussi
+	get_tree().paused = false
 	get_tree().change_scene_to_file(MENU)

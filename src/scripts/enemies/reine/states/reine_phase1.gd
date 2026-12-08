@@ -1,6 +1,5 @@
 class_name ReinePhase1
 extends ReineState
-## Phase 1 : balaie l'arène et crache une salve de 3 gouttes toutes les 1,8 s.
 
 var _spit_timer: float = 0.0
 

@@ -1,7 +1,5 @@
 class_name ScarabeeDead
 extends ScarabeeState
-## Détruit : série d'explosions + animation d'explosion de la planche, puis disparaît.
-## L'arène se rouvre ; le niveau écoute le signal `died` pour déverrouiller l'arrivée.
 
 
 func enter() -> void:

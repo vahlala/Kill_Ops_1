@@ -1,6 +1,5 @@
 class_name CracheurPosition
 extends CracheurState
-## Bonne distance : arrive sur le point de tir (s'y arrête en douceur) et crache.
 
 
 func physics_update(delta: float) -> void:
@@ -16,6 +15,6 @@ func physics_update(delta: float) -> void:
 	if d < cracheur.flee_distance:
 		Transitioned.emit(self, "Flee")
 		return
-	if d > cracheur.approach_distance + 40.0:      # marge : évite d'alterner sans arrêt
+	if d > cracheur.approach_distance + 40.0:
 		Transitioned.emit(self, "Approach")
 		return

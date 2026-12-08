@@ -1,6 +1,5 @@
 class_name PlayerIdle
 extends PlayerState
-## Debout, immobile.
 
 
 func enter() -> void:

@@ -4,7 +4,7 @@ extends Area2D
 
 @export var damage: int = 15
 @export var knockback: Vector2 = Vector2(100.0, -100.0)
-@export var gravity_force: float = 60.0     # px/s² : courbe légère
+@export var gravity_force: float = 60.0
 @export var lifetime: float = 3.0
 
 var velocity: Vector2 = Vector2.ZERO

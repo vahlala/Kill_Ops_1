@@ -1,19 +1,16 @@
 class_name Fourmi
 extends GenericCharacter
-## Fourmi soldat : patrouille sans tomber des plateformes (FloorDetector),
-## fait demi-tour devant un mur (WallDetector), charge le joueur quand elle
-## le voit (PlayerDetector) et le blesse au contact (Hitbox).
 
 @export_group("Déplacement")
 @export var patrol_speed: float = 30.0
 @export var charge_speed: float = 90.0
-@export_range(-1, 1, 2) var start_facing: int = -1   # -1 : regarde vers la gauche
+@export_range(-1, 1, 2) var start_facing: int = -1
 
 @export_group("Combat")
 @export var contact_damage: int = 20
 @export var contact_knockback: Vector2 = Vector2(140.0, -120.0)
-@export var hurt_time: float = 0.2          # durée de l'étourdissement quand on la touche
-@export var give_up_distance: float = 220.0 # abandonne la charge si le joueur est trop loin
+@export var hurt_time: float = 0.2
+@export var give_up_distance: float = 220.0
 @export var score_value: int = 100
 
 @onready var state_machine: StateMachine = $StateMachine
@@ -28,7 +25,6 @@ func _ready() -> void:
 	set_facing(start_facing)
 
 
-## Indépendant de l'état : la fourmi blesse le joueur dès qu'ils se touchent.
 func _physics_process(_delta: float) -> void:
 	if is_dead:
 		return
@@ -40,7 +36,6 @@ func _physics_process(_delta: float) -> void:
 			body.take_damage(contact_damage, Vector2(contact_knockback.x * side, contact_knockback.y))
 
 
-## Retourne aussi les rayons pour qu'ils regardent toujours devant.
 func set_facing(direction: float) -> void:
 	super(direction)
 	for ray: RayCast2D in [floor_detector, wall_detector, player_detector]:
@@ -52,7 +47,6 @@ func turn_around() -> void:
 	set_facing(-facing)
 
 
-## Plus de sol devant les pattes : il faut s'arrêter ou faire demi-tour.
 func at_edge() -> bool:
 	return is_on_floor() and not floor_detector.is_colliding()
 
@@ -61,12 +55,10 @@ func at_wall() -> bool:
 	return wall_detector.is_colliding()
 
 
-## Le rayon s'arrête sur le premier obstacle : un mur cache le joueur.
 func sees_player() -> bool:
 	return player_detector.is_colliding() and player_detector.get_collider() is Player
 
 
-## Le joueur est trouvé par son groupe (jamais par un chemin de nœud).
 func get_player() -> Player:
 	return get_tree().get_first_node_in_group("Player") as Player
 

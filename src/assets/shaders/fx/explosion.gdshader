@@ -1,6 +1,4 @@
 shader_type canvas_item;
-// Explosion procédurale : boule de feu en bruit fractal qui gonfle, refroidit
-// (jaune -> orange -> rouge -> fumée) et se dissout. progress de 0 à 1.
 #include "res://assets/shaders/bruit.gdshaderinc"
 
 uniform float progress : hint_range(0.0, 1.0) = 0.0;

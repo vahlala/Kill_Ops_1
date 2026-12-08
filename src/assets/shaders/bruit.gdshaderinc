@@ -1,5 +1,3 @@
-// Fonctions de bruit partagées par les shaders de Kill Ops 1 (aucune texture nécessaire).
-
 float hash21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
 	p += dot(p, p + 45.32);
@@ -11,7 +9,6 @@ vec2 hash22(vec2 p) {
 	return vec2(n, hash21(p + n));
 }
 
-// bruit de valeur lissé
 float value_noise(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
@@ -23,7 +20,6 @@ float value_noise(vec2 p) {
 	return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
 }
 
-// bruit fractal (plusieurs octaves)
 float fbm(vec2 p) {
 	float v = 0.0;
 	float amp = 0.5;
@@ -35,7 +31,6 @@ float fbm(vec2 p) {
 	return v;
 }
 
-// distance à la cellule de Voronoï la plus proche (pour les caustiques)
 float voronoi(vec2 p, float t) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);

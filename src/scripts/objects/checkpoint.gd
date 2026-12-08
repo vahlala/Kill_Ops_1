@@ -1,8 +1,5 @@
 class_name Checkpoint
 extends Area2D
-## Balise de point de contrôle : en la touchant, le joueur enregistre sa position.
-## S'il meurt ensuite, le niveau recommence ici au lieu du tout début
-## (indispensable avec des niveaux de 5 minutes).
 
 var _active: bool = false
 
@@ -11,7 +8,6 @@ var _active: bool = false
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
-	# Déjà validée avant une mort ? Elle reste verte au rechargement du niveau.
 	_active = GameState.has_checkpoint() and GameState.checkpoint.distance_to(global_position) < 1.0
 	_update_look()
 

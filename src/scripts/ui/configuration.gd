@@ -1,10 +1,4 @@
 extends Control
-## Écran de configuration, utilisable sans souris :
-## haut / bas (flèches ou W / S) : choisir un réglage ;
-## gauche / droite (flèches ou A / D) : le modifier ; Entrée : cocher la sourdine ;
-## Échap ou RETOUR : revenir au menu. Chaque changement est sauvegardé tout de suite.
-## Peut aussi s'ouvrir par-dessus le menu de pause (embedded = true) : RETOUR
-## ferme alors l'écran au lieu de changer de scène.
 
 signal closed
 
@@ -21,10 +15,9 @@ var embedded: bool = false
 
 func _ready() -> void:
 	if embedded:
-		$FondJungle.hide()                    # on laisse voir le jeu figé, assombri
+		$FondJungle.hide()
 	else:
 		Audio.play_music("menu")
-	# Valeurs actuelles d'abord, connexions ensuite (sinon on sauvegarderait pour rien).
 	music.value = Settings.music_volume * 100.0
 	sfx.value = Settings.sfx_volume * 100.0
 	mute.button_pressed = Settings.muted
@@ -34,8 +27,7 @@ func _ready() -> void:
 	mute.toggled.connect(func(on: bool) -> void: Settings.set_muted(on); _refresh())
 	difficulty.value_changed.connect(func(v: float) -> void: Settings.set_difficulty(int(v) as GameState.Difficulty); _refresh())
 	back_button.pressed.connect(_back)
-	Settings.changed.connect(_sync)           # ex. : Ctrl+M pendant que l'écran est ouvert
-	# Le réglage sélectionné a son nom en jaune.
+	Settings.changed.connect(_sync)
 	for control: Control in [music, sfx, mute, difficulty]:
 		var name_label: Label = control.get_parent().get_node("Nom")
 		control.focus_entered.connect(name_label.add_theme_color_override.bind("font_color", Color(1, 0.85, 0.3)))
@@ -44,7 +36,6 @@ func _ready() -> void:
 	_refresh()
 
 
-## Remet la case de sourdine d'accord avec Settings, sans redéclencher de sauvegarde.
 func _sync() -> void:
 	mute.set_pressed_no_signal(Settings.muted)
 	_refresh()
@@ -62,7 +53,6 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_back()
-	# W / S / A / D : les flèches sont déjà gérées par l'interface de Godot.
 	elif event.is_action_pressed("Down") and not event.is_action_pressed("ui_down") and focused:
 		var next := focused.find_next_valid_focus()
 		if next: next.grab_focus()

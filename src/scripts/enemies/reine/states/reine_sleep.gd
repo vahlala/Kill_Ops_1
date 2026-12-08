@@ -1,7 +1,5 @@
 class_name ReineSleep
 extends ReineState
-## Avant le combat : flotte au fond de l'arène (invincible) jusqu'à ce que
-## le joueur y entre.
 
 var _home: Vector2
 

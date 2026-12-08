@@ -1,7 +1,5 @@
 class_name ReinePhase2
 extends ReineState
-## Phase 2 : invoque une nuée de 5 criquets toutes les 7 s (au plus 2 nuées
-## en même temps) et crache une goutte de temps en temps.
 
 var _summon_timer: float = 0.0
 var _spit_timer: float = 0.0

@@ -1,6 +1,5 @@
 class_name KillZone
 extends Area2D
-## Zone mortelle réutilisable (cours 07D) : le joueur qui y entre meurt,
 
 
 func _ready() -> void:

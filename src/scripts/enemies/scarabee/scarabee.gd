@@ -1,17 +1,11 @@
 class_name Scarabee
 extends GenericCharacter
-## Mini-boss des niveaux 1 et 2 : le scarabée blindé, un robot lourd.
-## Machine à états : Sleep -> Advance <-> (Charge | Fire) -> Dead.
-##   Advance : marche vers le joueur, puis choisit une attaque selon la distance ;
-##   Charge  : s'arrête, ses réacteurs chauffent (on le voit venir), puis fonce ;
-##   Fire    : crache une salve de boules de plasma en cloche.
-## Sous la moitié de ses PV, il enrage : plus rapide, attaques plus fréquentes.
 
 signal fight_started
 
 @export var boss_name: String = "SCARABÉE BLINDÉ"
 @export var plasma_scene: PackedScene
-@export var arena: Rect2 = Rect2(0, 96, 544, 288)   # zone de combat (placée par le générateur de niveaux)
+@export var arena: Rect2 = Rect2(0, 96, 544, 288)
 
 @export_group("Déplacement")
 @export var walk_speed: float = 40.0
@@ -19,7 +13,7 @@ signal fight_started
 
 @export_group("Combat")
 @export var contact_damage: int = 20
-@export var attack_delay: float = 2.2          # temps de marche entre deux attaques
+@export var attack_delay: float = 2.2
 @export var plasma_count: int = 3
 @export var plasma_speed: float = 150.0
 @export var score_value: int = 2500
@@ -58,7 +52,6 @@ func get_player() -> Player:
 	return get_tree().get_first_node_in_group("Player") as Player
 
 
-## Enragé sous la moitié de ses PV.
 func is_enraged() -> bool:
 	return hp * 2 <= max_hp
 
@@ -84,7 +77,6 @@ func set_facing(direction: float) -> void:
 	mouth.position.x = absf(mouth.position.x) * facing
 
 
-## Début du combat : caméra verrouillée sur l'arène, mur derrière le joueur.
 func wake() -> void:
 	var player := get_player()
 	if player:
@@ -106,7 +98,6 @@ func remove_arena_wall() -> void:
 		_arena_wall.queue_free()
 
 
-## Salve de plasma en cloche vers le joueur.
 func fire_volley() -> void:
 	var player := get_player()
 	if player == null or player.is_dead:
@@ -116,7 +107,7 @@ func fire_volley() -> void:
 	for i in count:
 		var plasma: Acide = plasma_scene.instantiate()
 		get_tree().current_scene.add_child(plasma)
-		var angle := deg_to_rad(-20.0 - i * 14.0)            # de plus en plus haut
+		var angle := deg_to_rad(-20.0 - i * 14.0)
 		var dir := Vector2(cos(angle) * facing, sin(angle))
 		plasma.gravity_force = 220.0
 		plasma.launch(mouth.global_position, dir * plasma_speed * (0.8 + 0.25 * i))
@@ -128,8 +119,8 @@ func set_flash(on: bool) -> void:
 
 func take_damage(amount: int, _knockback: Vector2 = Vector2.ZERO) -> void:
 	if is_dead or state_machine.get_current_state_name() == "Sleep":
-		return                                    # invincible avant le combat
-	super(amount, Vector2.ZERO)                   # trop lourd pour reculer
+		return
+	super(amount, Vector2.ZERO)
 	set_flash(true)
 	_flash_timer = 0.08
 	if is_dead:

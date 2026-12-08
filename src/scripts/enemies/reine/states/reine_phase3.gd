@@ -1,7 +1,5 @@
 class_name ReinePhase3
 extends ReineState
-## Phase 3 (enragée, teintée de rouge) : alterne 2,5 s de vol avec salves de
-## 5 gouttes, puis un piqué sur la position du joueur, puis remonte.
 
 enum Step { HOVER, DIVE, CLIMB }
 

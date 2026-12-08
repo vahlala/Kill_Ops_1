@@ -1,5 +1,4 @@
 extends Control
-## Écran des 10 meilleurs scores. Échap, J ou RETOUR : retour au menu.
 
 const MENU := "res://scenes/ui/menu_principal.tscn"
 const WIN_MARK := "VICTOIRE"

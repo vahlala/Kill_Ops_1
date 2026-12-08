@@ -1,13 +1,9 @@
 class_name FourmiDead
 extends FourmiState
-## Morte : explose (animation de la planche + boule de feu en shader), puis disparaît.
-## État final.
 
 
 func enter() -> void:
 	fourmi.play_animation("Dead")
-	# On est souvent ici pendant un signal de collision (la balle) :
-	# les changements de collision doivent attendre la fin de la frame.
 	fourmi.set_deferred("collision_layer", 0)
 	fourmi.hitbox.set_deferred("monitoring", false)
 	fourmi.velocity = Vector2.ZERO

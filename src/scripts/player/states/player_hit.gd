@@ -1,6 +1,5 @@
 class_name PlayerHit
 extends PlayerState
-## Touché : le recul s'applique, aucun contrôle pendant hit_stun_time.
 
 var _timer: float = 0.0
 
@@ -13,7 +12,7 @@ func enter() -> void:
 func physics_update(delta: float) -> void:
 	player.apply_gravity(delta)
 	if player.is_on_floor():
-		player.apply_horizontal_movement(0.0, delta)   # la friction freine le recul
+		player.apply_horizontal_movement(0.0, delta)
 	player.move_and_slide()
 
 	_timer -= delta

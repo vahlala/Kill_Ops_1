@@ -1,6 +1,5 @@
 class_name CracheurDead
 extends CracheurState
-## Mort : explose en tombant (animation de la planche + shader), puis disparaît.
 
 
 func enter() -> void:

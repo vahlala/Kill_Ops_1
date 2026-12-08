@@ -1,14 +1,4 @@
 extends Node
-## Autoload Audio : musique d'ambiance et effets sonores de tout le jeu.
-##
-## Musique : deux lecteurs en fondu enchaîné. Comme l'autoload n'est jamais
-## détruit, la musique continue pendant les changements de scène. Si la scène
-## suivante demande la même piste, rien ne change (aucune coupure).
-## Pendant la pause, la musique baisse un peu au lieu de s'arrêter.
-##
-## Effets : une réserve (pool) de lecteurs réutilisés, comme le BulletPool.
-## Les musiques vont sur le bus « Musique », les effets sur « Effets » :
-## les curseurs de la configuration et Ctrl+M agissent donc sur tout.
 
 const MUSIC := {
 	"menu": preload("res://assets/audio/music/menu.ogg"),
@@ -17,7 +7,6 @@ const MUSIC := {
 	"victoire": preload("res://assets/audio/music/victoire.ogg"),
 	"defaite": preload("res://assets/audio/music/defaite.ogg"),
 }
-## Courtes pistes jouées une seule fois ; ensuite on revient à la musique du menu.
 const JINGLES := ["victoire", "defaite"]
 
 const SFX := {
@@ -36,26 +25,26 @@ const SFX := {
 	"ui_valider": preload("res://assets/audio/sfx/ui_valider.wav"),
 }
 
-const SFX_PLAYERS := 16          # nombre de sons simultanés au maximum
-const MIN_REPEAT := 0.035        # un même son n'est pas rejoué plus vite (mitrailleuse, impacts)
-const PAUSE_DUCK_DB := -10.0     # baisse de la musique pendant la pause
+const SFX_PLAYERS := 16
+const MIN_REPEAT := 0.035
+const PAUSE_DUCK_DB := -10.0
 
 @export var fade_time: float = 0.8
 
 var current_music: String = ""
 
 var _music: Array[AudioStreamPlayer] = []
-var _active: int = 0                        # index du lecteur de musique en cours
+var _active: int = 0
 var _fade: Tween
 var _sfx: Array[AudioStreamPlayer] = []
 var _next_sfx: int = 0
-var _last_played: Dictionary = {}           # nom du son -> heure de la dernière lecture
+var _last_played: Dictionary = {}
 var _duck: float = 0.0
 var _last_focus: Control
 
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS      # sons du menu pause, musique pendant la pause
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in 2:
 		var player := AudioStreamPlayer.new()
 		player.bus = "Musique"
@@ -67,24 +56,19 @@ func _ready() -> void:
 		player.bus = "Effets"
 		add_child(player)
 		_sfx.append(player)
-	# Les musiques d'ambiance tournent en boucle, les jingles non.
 	for key in MUSIC:
 		MUSIC[key].loop = not key in JINGLES
-	# Sons d'interface pour TOUS les menus, sans toucher à leurs scripts :
 	get_viewport().gui_focus_changed.connect(_on_focus_changed)
 	get_tree().node_added.connect(_on_node_added)
 
 
 func _process(delta: float) -> void:
-	# Baisse douce de la musique en pause, remontée à la reprise.
 	var target := PAUSE_DUCK_DB if get_tree().paused else 0.0
 	_duck = move_toward(_duck, target, 40.0 * delta)
 	for player in _music:
 		player.volume_db = player.get_meta("fade_db", 0.0) + _duck
 
 
-#region Musique
-## Change de musique avec un fondu enchaîné. Même piste qu'avant : on ne fait rien.
 func play_music(key: String) -> void:
 	if key == current_music or not MUSIC.has(key):
 		return
@@ -119,15 +103,10 @@ func _set_fade(db: float, player: AudioStreamPlayer) -> void:
 
 
 func _on_music_finished(player: AudioStreamPlayer) -> void:
-	# Fin d'un jingle de victoire ou de défaite : retour à l'ambiance du menu.
 	if player == _music[_active] and current_music in JINGLES:
 		play_music("menu")
-#endregion
 
 
-#region Effets sonores
-## Joue un effet. pitch_variation : petite variation aléatoire de hauteur pour
-## que 30 tirs de suite ne sonnent pas tous exactement pareil.
 func play_sfx(key: String, pitch_variation: float = 0.06, volume_db: float = 0.0) -> void:
 	if not SFX.has(key):
 		push_warning("Son inconnu : %s" % key)
@@ -143,7 +122,6 @@ func play_sfx(key: String, pitch_variation: float = 0.06, volume_db: float = 0.0
 	player.play()
 
 
-## Un lecteur libre, sinon le plus ancien (on coupe le son le plus vieux).
 func _get_free_player() -> AudioStreamPlayer:
 	for i in SFX_PLAYERS:
 		var player := _sfx[(_next_sfx + i) % SFX_PLAYERS]
@@ -153,12 +131,9 @@ func _get_free_player() -> AudioStreamPlayer:
 	var oldest := _sfx[_next_sfx]
 	_next_sfx = (_next_sfx + 1) % SFX_PLAYERS
 	return oldest
-#endregion
 
 
-#region Sons d'interface
 func _on_focus_changed(control: Control) -> void:
-	# Pas de « bip » pour le premier focus donné à l'ouverture d'un écran.
 	if is_instance_valid(_last_focus) and _last_focus.is_inside_tree():
 		play_sfx("ui_deplacer", 0.0)
 	_last_focus = control
@@ -167,4 +142,3 @@ func _on_focus_changed(control: Control) -> void:
 func _on_node_added(node: Node) -> void:
 	if node is BaseButton:
 		node.pressed.connect(play_sfx.bind("ui_valider", 0.0, 0.0))
-#endregion

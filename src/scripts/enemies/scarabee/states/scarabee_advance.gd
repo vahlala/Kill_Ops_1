@@ -1,7 +1,5 @@
 class_name ScarabeeAdvance
 extends ScarabeeState
-## Marche vers le joueur. Au bout de attack_delay, choisit une attaque :
-## loin -> salve de plasma ; près -> charge.
 
 var _timer: float = 0.0
 

@@ -1,6 +1,5 @@
 class_name CracheurFlee
 extends CracheurState
-## Joueur trop près : flee, jusqu'à être de nouveau à distance de sécurité.
 
 
 func physics_update(delta: float) -> void:

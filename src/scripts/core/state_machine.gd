@@ -12,7 +12,7 @@ var states: Dictionary = {}
 
 
 func _ready() -> void:
-	
+
 	var parent := get_parent()
 	if not parent.is_node_ready():
 		await parent.ready
@@ -51,13 +51,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_child_transition(state: BaseState, new_state_name: String) -> void:
-	# Un état qui n'est plus actif.
 	if state != current_state:
 		return
 	_change_state(new_state_name)
 
 
-## Transition forcée depuis l'extérieur des états 
 func transition_to(new_state_name: String) -> void:
 	_change_state(new_state_name)
 
@@ -80,6 +78,5 @@ func _change_state(new_state_name: String) -> void:
 	state_changed.emit(old_name, new_state.name)
 
 
-## Nom de l'état actif (utile pour le debug et le HUD).
 func get_current_state_name() -> String:
 	return current_state.name if current_state else ""

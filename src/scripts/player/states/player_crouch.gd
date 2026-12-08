@@ -1,6 +1,5 @@
 class_name PlayerCrouch
 extends PlayerState
-## Accroupi : hitbox réduite, avance lentement, ne peut pas sauter.
 
 
 func enter() -> void:
@@ -18,7 +17,6 @@ func physics_update(delta: float) -> void:
 	if not player.is_on_floor():
 		Transitioned.emit(self, "Fall")
 		return
-	# On se relève seulement si la touche est relâchée ET qu'il y a de la place.
 	if not player.wants_to_crouch() and player.can_stand_up():
 		go_to_ground_state()
 		return

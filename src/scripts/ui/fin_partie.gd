@@ -1,8 +1,4 @@
 extends Control
-## Scène de fin, gagnante ou perdante selon GameState.last_game_won.
-## Si le score entre dans le top 10 : saisie de 3 initiales façon borne d'arcade
-## (haut / bas : lettre, gauche / droite : position, J ou Entrée : valider).
-## Puis Redémarrer (nouvelle partie), Menu principal ou Quitter.
 
 const MENU := "res://scenes/ui/menu_principal.tscn"
 
@@ -42,7 +38,7 @@ func _ready() -> void:
 	_board = Leaderboard.load_board()
 	if _board.qualifies(GameState.score):
 		_entering = true
-		buttons.hide()                      # pas de bouton sélectionné pendant la saisie
+		buttons.hide()
 		record.show()
 		_update_letters()
 	else:
@@ -53,7 +49,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _entering:
 		_time += delta
-		_update_letters()                  # la lettre en cours clignote
+		_update_letters()
 
 
 func _update_letters() -> void:
@@ -99,7 +95,7 @@ func _confirm() -> void:
 	record.get_node("Aide").hide()
 	_update_letters()
 	record.get_node("Lettres").hide()
-	buttons.position.y = 128.0            # juste sous le message « classé Ne »
+	buttons.position.y = 128.0
 	buttons.show()
 	$Boutons/Redemarrer.grab_focus()
 

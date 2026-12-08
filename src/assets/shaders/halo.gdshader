@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// Halo de lumière doux (torches, plasma, balises) : disque dégradé qui respire.
 render_mode blend_add;
 
 uniform vec4 color : source_color = vec4(1.0, 0.6, 0.2, 1.0);

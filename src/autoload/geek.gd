@@ -1,13 +1,6 @@
 extends CanvasLayer
-## Autoload Geek : outils de développeur, disponibles partout.
-##   F12 (Debug_stats) : overlay de performances — FPS, temps d'image, mémoire
-##        actuelle / minimale / maximale, mémoire vidéo, nœuds, objets, appels
-##        de dessin, balles actives, chronomètre de partie.
-##   F11 (Debug_draw)  : mode debug visuel — boîtes de collision, rayons (RayCast2D),
-##        vecteurs de vitesse, forces des boids et du steering (voir debug_draw.gd).
-## Les deux touches marchent aussi en pause (process_mode ALWAYS).
 
-const REFRESH := 0.25          # mise à jour du texte (s) : lisible sans clignoter
+const REFRESH := 0.25
 const MB := 1024.0 * 1024.0
 
 var stats_visible: bool = false
@@ -22,7 +15,7 @@ var _drawer: Node2D
 
 
 func _ready() -> void:
-	layer = 99                                   # au-dessus du HUD et des menus
+	layer = 99
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_overlay()
 
@@ -42,7 +35,7 @@ func _build_overlay() -> void:
 	_label.add_theme_color_override("font_color", Color(0.75, 1, 0.75))
 	_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	_label.add_theme_constant_override("outline_size", 2)
-	_label.add_theme_constant_override("line_spacing", -4)   # compact : on doit voir le jeu
+	_label.add_theme_constant_override("line_spacing", -4)
 	_panel.add_child(_label)
 	add_child(_panel)
 	_panel.hide()
@@ -61,13 +54,11 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	# La mémoire est suivie en permanence, même overlay caché : le min / max
-	# couvre toute la session.
 	var mem := OS.get_static_memory_usage() / MB
 	_mem_min = minf(_mem_min, mem)
 	_mem_max = maxf(_mem_max, mem)
 	if draw_enabled:
-		_apply_debug_draw()                      # recrée le dessinateur après un changement de scène
+		_apply_debug_draw()
 	if not stats_visible:
 		return
 	_timer -= delta
@@ -110,7 +101,6 @@ func _active_bullets() -> int:
 
 func _apply_debug_draw() -> void:
 	var scene := get_tree().current_scene
-	# Les essaims ont déjà leur propre dessin (rayons de voisinage) : on l'active aussi.
 	for swarm in get_tree().get_nodes_in_group("Essaim"):
 		if "debug_draw" in swarm and swarm.debug_draw != draw_enabled:
 			swarm.debug_draw = draw_enabled

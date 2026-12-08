@@ -1,8 +1,7 @@
 extends BaseState
-## État de test : se déplace. Revient à Idle quand on relâche.
 
 func enter() -> void:
-	character.modulate = Color(0.6, 1.0, 0.6)   # vert pâle pour voir le changement
+	character.modulate = Color(0.6, 1.0, 0.6)
 
 
 func physics_update(delta: float) -> void:

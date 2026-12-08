@@ -1,6 +1,5 @@
 class_name ScarabeeSleep
 extends ScarabeeState
-## Avant le combat : immobile au fond de l'arène, jusqu'à ce que le joueur y entre.
 
 
 func enter() -> void:

@@ -14,7 +14,7 @@ func _ready() -> void:
 func unlock() -> void:
 	locked = false
 	show()
-	for body in get_overlapping_bodies():   # le joueur est peut-être déjà dessus
+	for body in get_overlapping_bodies():
 		_on_body_entered(body)
 
 

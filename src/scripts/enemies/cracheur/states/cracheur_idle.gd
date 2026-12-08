@@ -1,6 +1,5 @@
 class_name CracheurIdle
 extends CracheurState
-## Attend chez lui en flottant, jusqu'à ce que le joueur approche.
 
 var _time: float = 0.0
 

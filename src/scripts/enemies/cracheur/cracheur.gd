@@ -1,26 +1,20 @@
 class_name Cracheur
 extends GenericCharacter
-## Insecte cracheur : agent autonome (comportements de braquage, cours 05).
-## Son comportement change selon la distance au joueur (un état par cas) :
-##   loin -> Approach : seek vers un point de tir
-##   bonne distance -> Position : arrive sur ce point et crache de l'acide
-##   trop près -> Flee : s'enfuit
-## Dans tous les états, il esquive les balles qui foncent vers lui.
 
 @export var acid_scene: PackedScene
 
 @export_group("Braquage")
-@export var max_speed: float = 90.0         # px/s
-@export var max_force: float = 220.0        # braquage max (px/s²)
-@export var slow_radius: float = 60.0       # arrive : commence à freiner à cette distance
+@export var max_speed: float = 90.0
+@export var max_force: float = 220.0
+@export var slow_radius: float = 60.0
 
 @export_group("Distances")
-@export var activation_distance: float = 260.0   # distance horizontale qui le réveille
-@export var keep_distance: float = 110.0         # écart horizontal voulu avec le joueur
-@export var hover_height: float = 55.0           # hauteur voulue au-dessus du joueur
-@export var flee_distance: float = 60.0          # plus près : il s'enfuit
-@export var safe_distance: float = 110.0         # assez loin : il arrête de fuir
-@export var approach_distance: float = 190.0     # plus loin : il se rapproche
+@export var activation_distance: float = 260.0
+@export var keep_distance: float = 110.0
+@export var hover_height: float = 55.0
+@export var flee_distance: float = 60.0
+@export var safe_distance: float = 110.0
+@export var approach_distance: float = 190.0
 
 @export_group("Poids des forces de sécurité")
 @export_range(0.0, 5.0, 0.1) var weight_dodge: float = 2.5
@@ -37,7 +31,7 @@ extends GenericCharacter
 var home: Vector2
 var chasing: bool = false
 var _spit_timer: float = 0.0
-var debug_force: Vector2 = Vector2.ZERO     # dernière force de braquage (mode debug F11)
+var debug_force: Vector2 = Vector2.ZERO
 var _flash_timer: float = 0.0
 
 @onready var state_machine: StateMachine = $StateMachine
@@ -78,7 +72,6 @@ func distance_to_player(player: Player) -> float:
 	return global_position.distance_to(player_chest(player))
 
 
-## Point de tir : à keep_distance du joueur, du côté où il se trouve déjà, et au-dessus.
 func firing_point(player: Player) -> Vector2:
 	var side := signf(global_position.x - player.global_position.x)
 	if side == 0.0:
@@ -86,18 +79,14 @@ func firing_point(player: Player) -> Vector2:
 	return player.global_position + Vector2(side * keep_distance, -hover_height)
 
 
-#region Comportements de braquage
-## Seek : aller vers la cible à pleine vitesse.
 func seek(target: Vector2) -> Vector2:
 	return _steer((target - global_position).normalized() * max_speed)
 
 
-## Flee : le contraire de seek, s'éloigner à pleine vitesse.
 func flee(target: Vector2) -> Vector2:
 	return _steer((global_position - target).normalized() * max_speed)
 
 
-## Arrive : comme seek, mais ralentit en approchant pour s'arrêter pile sur la cible.
 func arrive(target: Vector2) -> Vector2:
 	var offset := target - global_position
 	var distance := offset.length()
@@ -107,7 +96,6 @@ func arrive(target: Vector2) -> Vector2:
 	return _steer(offset / distance * speed)
 
 
-## Esquive : si une balle fonce vers lui, il s'écarte perpendiculairement à sa trajectoire.
 func dodge_bullets() -> Vector2:
 	var force := Vector2.ZERO
 	for bullet in BulletPool.get_children():
@@ -116,31 +104,28 @@ func dodge_bullets() -> Vector2:
 		var to_me: Vector2 = global_position - bullet.global_position
 		if to_me.length() > dodge_radius:
 			continue
-		var heading: Vector2 = bullet.transform.x                # direction de la balle
-		if heading.dot(to_me.normalized()) < 0.6:                 # elle ne vient pas vers lui
+		var heading: Vector2 = bullet.transform.x
+		if heading.dot(to_me.normalized()) < 0.6:
 			continue
 		var side := heading.orthogonal()
 		if side.dot(to_me) < 0.0:
-			side = -side                                          # s'écarter du bon côté
+			side = -side
 		force += _steer(side * max_speed)
 	return force
 
 
-## Désirée - actuelle, limitée à max_force (la base de tous les comportements).
 func _steer(desired: Vector2) -> Vector2:
 	return (desired - velocity).limit_length(max_force)
-#endregion
 
 
-## Appelé par les états : ajoute les forces de sécurité, puis déplace l'agent.
 func apply_steering(force: Vector2, delta: float) -> void:
 	force += dodge_bullets() * weight_dodge
 	var player := get_player()
 	if chasing and player and not player.is_dead:
 		force += _stay_in_view() * weight_bounds
-		if global_position.y > player.global_position.y - 6.0:      # trop bas : remonter
+		if global_position.y > player.global_position.y - 6.0:
 			force += _steer(Vector2.UP * max_speed) * weight_ground
-		set_facing(signf(player.global_position.x - global_position.x))   # regarde le joueur
+		set_facing(signf(player.global_position.x - global_position.x))
 	debug_force = force
 	velocity = (velocity + force * delta).limit_length(max_speed)
 	move_and_slide()
@@ -154,7 +139,6 @@ func _stay_in_view() -> Vector2:
 	return seek(global_position.clamp(view.position, view.end))
 
 
-## Peut cracher : délai écoulé et rien entre sa bouche et le joueur.
 func can_spit(player: Player) -> bool:
 	if _spit_timer > 0.0:
 		return false

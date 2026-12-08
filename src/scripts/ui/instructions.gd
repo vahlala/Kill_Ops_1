@@ -1,12 +1,7 @@
 extends Control
-## Écran d'instructions en 3 pages : but du jeu et contrôles, ennemis, objets.
-## ← / → (ou A / D) changent de page ; Retour, Échap ou J reviennent au menu.
-## Les touches affichées sont lues dans l'Input Map : elles restent justes
-## même si on change les contrôles dans les paramètres du projet.
 
 const MENU := "res://scenes/ui/menu_principal.tscn"
 
-## [action(s), description]
 const CONTROLS := [
 	[["Left", "Right"], "Se déplacer"],
 	[["Up"], "Viser vers le haut"],
@@ -15,7 +10,6 @@ const CONTROLS := [
 	[["Shoot"], "Tirer (maintenir pour une rafale)"],
 ]
 
-## [texture, région, nom, description]
 const ENEMIES := [
 	["res://assets/sprites/enemies/fourmi.png", Rect2(0, 0, 48, 24), "Fourmi blindée",
 		"Robot qui patrouille et charge dès qu'il te voit. 3 balles."],
@@ -54,8 +48,6 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	# _input passe AVANT l'interface : les flèches gauche/droite changent de page
-	# au lieu de déplacer la sélection.
 	if event.is_action_pressed("ui_left") or event.is_action_pressed("Left"):
 		_show_page(_page - 1)
 		get_viewport().set_input_as_handled()
@@ -78,7 +70,6 @@ func _back() -> void:
 	get_tree().change_scene_to_file(MENU)
 
 
-#region Construction des pages
 func _build_goal_page() -> Control:
 	var page := _page_root("MISSION")
 	var goal := _text("Des insectes robots envahissent la Terre. Traverse 3 niveaux (ruines, canyon, temple), touche les balises pour sauvegarder ta progression, puis détruis la Reine mécanique.", Vector2(0, 14), Vector2(320, 30), 8, true)
@@ -131,7 +122,6 @@ func _page_root(title: String) -> Control:
 func _text(content: String, pos: Vector2, size: Vector2, font_size: int, wrap := false, color := Color(0.92, 0.95, 0.92)) -> Label:
 	var label := Label.new()
 	label.text = content
-	# Les options AVANT la taille : sinon Godot ramène la taille à son minimum.
 	if wrap:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.custom_minimum_size = Vector2(size.x, 0)
@@ -150,18 +140,16 @@ func _icon(texture: Texture2D, region: Rect2, pos: Vector2, size: Vector2) -> Te
 	atlas.region = region
 	var rect := TextureRect.new()
 	rect.texture = atlas
-	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE        # avant la taille (voir _text)
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	rect.position = pos
 	rect.size = size
 	return rect
 
 
-## Nom de la première touche clavier associée à une action de l'Input Map.
 func _key_name(action: String) -> String:
 	for event in InputMap.action_get_events(action):
 		if event is InputEventKey:
 			var code: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 			return OS.get_keycode_string(code)
 	return "?"
-#endregion

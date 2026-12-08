@@ -1,17 +1,12 @@
 extends Node2D
-## Terrain d'essai du soldat : sol, pente, plateforme, mur.
-## Touches de test : H = 10 dégâts, K = mort, R = recharger la scène.
-## En haut à gauche : PV, vies et état, mis à jour par les signaux.
 
 @onready var player: Player = $Player
 @onready var info: Label = $Interface/Info
 
 
 func _ready() -> void:
-	# x de 0 à 1600, y de -200 à 384 : la caméra ne sort pas de cette zone.
 	player.set_camera_limits(Rect2i(0, -200, 1600, 584))
 
-	# Les signaux préviennent l'affichage : il ne surveille rien lui-même.
 	player.health_changed.connect(_on_info_changed.unbind(2))
 	player.state_machine.state_changed.connect(_on_info_changed.unbind(2))
 	GameState.lives_changed.connect(_on_info_changed.unbind(1))

@@ -1,20 +1,12 @@
 extends Node2D
-## Mode debug visuel (F11), ajouté par l'autoload Geek à la scène en cours.
-## Dessine par-dessus le jeu, dans les coordonnées du monde :
-##   - les formes de collision, colorées selon la couche (joueur, ennemis, balles...) ;
-##   - les RayCast2D (vert : rien touché, rouge : touche quelque chose) ;
-##   - la vitesse de chaque CharacterBody2D (flèche blanche) ;
-##   - les 5 forces de chaque boid de l'essaim (séparation, alignement, cohésion,
-##     poursuite, fuite des balles) ;
-##   - la force de braquage du cracheur et la vitesse désirée de la Reine.
 
-const RESCAN := 0.4            # la liste des objets est refaite 2-3 fois par seconde
+const RESCAN := 0.4
 const COLORS := {
-	2: Color(0.3, 1.0, 0.4),     # couche 2 : joueur
-	4: Color(1.0, 0.3, 0.3),     # couche 3 : ennemis
-	8: Color(1.0, 0.95, 0.3),    # couche 4 : balles du joueur
-	16: Color(1.0, 0.55, 0.15),  # couche 5 : balles ennemies
-	32: Color(0.3, 0.9, 1.0),    # couche 6 : objets
+	2: Color(0.3, 1.0, 0.4),
+	4: Color(1.0, 0.3, 0.3),
+	8: Color(1.0, 0.95, 0.3),
+	16: Color(1.0, 0.55, 0.15),
+	32: Color(0.3, 0.9, 1.0),
 }
 const AREA_COLOR := Color(1.0, 0.45, 0.85)
 const FORCE_COLORS := {
@@ -81,12 +73,12 @@ func _draw() -> void:
 			continue
 		var p := body.global_position
 		_arrow(p, p + body.velocity * 0.25, Color.WHITE)
-		if "debug_forces" in body:                     # boid : les 5 forces
+		if "debug_forces" in body:
 			for key in body.debug_forces:
 				_arrow(p, p + body.debug_forces[key] * 0.08, FORCE_COLORS.get(key, Color.GRAY))
-		if "debug_force" in body:                      # cracheur : force de braquage
+		if "debug_force" in body:
 			_arrow(p, p + body.debug_force * 0.15, Color(1, 0.3, 1))
-		if "debug_desired" in body:                    # Reine : vitesse désirée (arrive)
+		if "debug_desired" in body:
 			_arrow(p, p + body.debug_desired * 0.4, Color(0.3, 1, 1))
 
 
@@ -94,7 +86,7 @@ func _color_for(obj: CollisionObject2D) -> Color:
 	for bit in COLORS:
 		if obj.collision_layer & bit:
 			return COLORS[bit]
-	return AREA_COLOR                                    # zones de détection (hitbox, pickups...)
+	return AREA_COLOR
 
 
 func _draw_shape(node: CollisionShape2D, color: Color) -> void:

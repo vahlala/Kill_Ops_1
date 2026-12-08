@@ -1,7 +1,5 @@
 class_name ScarabeeCharge
 extends ScarabeeState
-## Charge en trois temps : préparation (réacteurs qui chauffent, il tremble),
-## ruée en ligne droite, puis étourdi un instant s'il heurte un mur.
 
 enum Step { WINDUP, RUSH, STUNNED }
 
@@ -28,7 +26,7 @@ func physics_update(delta: float) -> void:
 	_timer -= delta
 	match _step:
 		Step.WINDUP:
-			scarabee.sprite.position.x = 1.0 if int(_timer * 30.0) % 2 == 0 else -1.0   # tremblement
+			scarabee.sprite.position.x = 1.0 if int(_timer * 30.0) % 2 == 0 else -1.0
 			scarabee.move(0.0, delta)
 			if _timer <= 0.0:
 				scarabee.sprite.position.x = 0.0

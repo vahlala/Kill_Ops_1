@@ -1,18 +1,14 @@
 class_name Spawner
 extends Marker2D
-## Générateur de vagues : quand le joueur arrive à trigger_distance (horizontale),
-## fait apparaître `waves` vagues de `count` ennemis, espacées de wave_interval.
-## La difficulté (GameState) multiplie le nombre d'ennemis et leur vitesse.
 
-## Propriétés de vitesse connues des ennemis (multipliées par la difficulté).
 const SPEED_PROPERTIES := ["patrol_speed", "charge_speed", "max_speed", "top_speed"]
 
 @export var enemy_scene: PackedScene
-@export var count: int = 2                      # ennemis par vague, en Normal
+@export var count: int = 2
 @export var waves: int = 1
 @export var wave_interval: float = 3.0
-@export var trigger_distance: float = 220.0     # un peu plus qu'un demi-écran : apparition hors champ
-@export var spacing: Vector2 = Vector2(40, 0)   # écart entre les ennemis d'une même vague
+@export var trigger_distance: float = 220.0
+@export var spacing: Vector2 = Vector2(40, 0)
 
 var _triggered: bool = false
 var _waves_left: int = 0
@@ -27,7 +23,7 @@ func _physics_process(delta: float) -> void:
 			_waves_left = waves
 		return
 	if _waves_left <= 0:
-		set_physics_process(false)          # travail terminé
+		set_physics_process(false)
 		return
 	_timer -= delta
 	if _timer <= 0.0:
@@ -42,7 +38,7 @@ func spawn_wave() -> void:
 	var is_swarm := false
 	var probe := enemy_scene.instantiate()
 	if probe is Essaim:
-		is_swarm = true                 # pour un essaim, c'est le nombre de criquets qui varie
+		is_swarm = true
 	probe.free()
 	if not is_swarm:
 		n = maxi(1, roundi(count * settings.count))

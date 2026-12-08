@@ -1,5 +1,4 @@
 extends Sprite2D
-## Liane suspendue qui se balance (shader liane.gdshader), chacune à son rythme.
 
 
 func _ready() -> void:

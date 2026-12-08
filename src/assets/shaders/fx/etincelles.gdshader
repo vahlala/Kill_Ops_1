@@ -1,6 +1,4 @@
 shader_type canvas_item;
-// Impact de balle : étoile d'étincelles qui jaillit puis s'éteint.
-// progress va de 0 à 1 (animé par le script de l'effet).
 render_mode blend_add;
 #include "res://assets/shaders/bruit.gdshaderinc"
 
@@ -12,7 +10,6 @@ void fragment() {
 	vec2 p = (UV - 0.5) * 2.0;
 	float r = length(p);
 	float a = atan(p.y, p.x);
-	// 7 rayons de longueur aléatoire
 	float rays = 0.0;
 	for (int i = 0; i < 7; i++) {
 		float ang = 6.2831 * (float(i) / 7.0 + hash21(vec2(float(i), seed)) * 0.1);

@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// Brume qui roule au ras de l'eau ou du sol : bruit fractal qui défile.
 #include "res://assets/shaders/bruit.gdshaderinc"
 
 uniform vec4 color : source_color = vec4(0.85, 0.95, 0.95, 0.45);

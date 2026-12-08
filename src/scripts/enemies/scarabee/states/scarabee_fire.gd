@@ -1,6 +1,5 @@
 class_name ScarabeeFire
 extends ScarabeeState
-## S'arrête, ouvre les pinces et crache une salve de plasma (deux en rage).
 
 var _timer: float = 0.0
 var _shots: int = 0

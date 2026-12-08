@@ -1,22 +1,19 @@
 class_name Criquet
 extends GenericCharacter
-## Un criquet de l'essaim : un « boid » (cours 05A).
-## L'Essaim lui donne ses voisins et ses réglages ; lui calcule ses forces
-## de braquage, les additionne avec leurs poids et se déplace.
 
 @export var contact_damage: int = 10
 @export var contact_knockback: Vector2 = Vector2(80.0, -80.0)
 @export var score_value: int = 50
 
-var swarm: Essaim          # réglages partagés : vitesses, rayons, poids
-var debug_forces: Dictionary = {}   # dernières forces calculées (dessinées par le mode debug F11)
+var swarm: Essaim
+var debug_forces: Dictionary = {}
 
 @onready var hitbox: Area2D = $Hitbox
 
 
 func _ready() -> void:
 	super()
-	velocity = Vector2.from_angle(randf() * TAU) * 30.0   # chacun part dans sa direction
+	velocity = Vector2.from_angle(randf() * TAU) * 30.0
 	play_animation("Fly")
 
 
@@ -30,7 +27,6 @@ func _physics_process(delta: float) -> void:
 			body.take_damage(contact_damage, Vector2(contact_knockback.x * side, contact_knockback.y))
 
 
-## Appelé par l'Essaim à chaque frame physique.
 func flock(neighbors: Array[Criquet], target: Vector2, view: Rect2, floor_y: float, chasing: bool, delta: float) -> void:
 	var sep := separation(neighbors) * swarm.weight_separation
 	var ali := alignment(neighbors) * swarm.weight_alignment
@@ -49,13 +45,10 @@ func flock(neighbors: Array[Criquet], target: Vector2, view: Rect2, floor_y: flo
 		sprite.flip_h = velocity.x < 0.0
 
 
-#region Forces de braquage (toutes limitées à top_steer)
-## Braquage vers une cible : vitesse désirée - vitesse actuelle.
 func seek(target: Vector2) -> Vector2:
 	return steer_toward(target - global_position)
 
 
-## Braquage pour aller dans une direction à pleine vitesse.
 func steer_toward(direction: Vector2) -> Vector2:
 	if direction == Vector2.ZERO:
 		return Vector2.ZERO
@@ -63,7 +56,6 @@ func steer_toward(direction: Vector2) -> Vector2:
 	return (desired - velocity).limit_length(swarm.top_steer)
 
 
-## Séparation : s'éloigner des voisins trop proches (plus ils sont près, plus on fuit).
 func separation(neighbors: Array[Criquet]) -> Vector2:
 	var sum := Vector2.ZERO
 	var count := 0
@@ -77,7 +69,6 @@ func separation(neighbors: Array[Criquet]) -> Vector2:
 	return steer_toward(sum / count)
 
 
-## Alignement : voler dans la même direction que les voisins.
 func alignment(neighbors: Array[Criquet]) -> Vector2:
 	var sum := Vector2.ZERO
 	var count := 0
@@ -90,7 +81,6 @@ func alignment(neighbors: Array[Criquet]) -> Vector2:
 	return steer_toward(sum / count)
 
 
-## Cohésion : se rapprocher du centre des voisins.
 func cohesion(neighbors: Array[Criquet]) -> Vector2:
 	var sum := Vector2.ZERO
 	var count := 0
@@ -103,11 +93,10 @@ func cohesion(neighbors: Array[Criquet]) -> Vector2:
 	return seek(sum / count)
 
 
-## Fuite des balles : comme la séparation, mais avec les balles en vol.
 func flee_bullets() -> Vector2:
 	var sum := Vector2.ZERO
 	for bullet in BulletPool.get_children():
-		if not bullet.visible:          # balle au repos dans le pool
+		if not bullet.visible:
 			continue
 		var d := global_position.distance_to(bullet.global_position)
 		if d > 0.0 and d < swarm.radius_flee:
@@ -115,7 +104,6 @@ func flee_bullets() -> Vector2:
 	return steer_toward(sum)
 
 
-## Limites : revenir dans la zone visible de la caméra si on en sort.
 func stay_in_view(view: Rect2) -> Vector2:
 	if view.has_point(global_position):
 		return Vector2.ZERO
@@ -123,13 +111,10 @@ func stay_in_view(view: Rect2) -> Vector2:
 	return steer_toward(inside - global_position)
 
 
-## Sol : les criquets traversent les tuiles, cette force les garde
-## au-dessus des genoux du joueur pour qu'ils restent visibles et touchables.
 func stay_above(floor_y: float) -> Vector2:
 	if global_position.y <= floor_y:
 		return Vector2.ZERO
 	return steer_toward(Vector2.UP)
-#endregion
 
 
 func take_damage(amount: int, knockback: Vector2 = Vector2.ZERO) -> void:
@@ -140,7 +125,7 @@ func take_damage(amount: int, knockback: Vector2 = Vector2.ZERO) -> void:
 		Audio.play_sfx("mort_insecte", 0.15)
 		Effets.explosion(global_position, 18.0)
 		GameState.add_score(score_value)
-		set_deferred("collision_layer", 0)          # souvent appelé pendant le signal de la balle
+		set_deferred("collision_layer", 0)
 		hitbox.set_deferred("monitoring", false)
 		velocity = Vector2(velocity.x * 0.3, -60.0)
 		var tween := create_tween()
@@ -149,7 +134,6 @@ func take_damage(amount: int, knockback: Vector2 = Vector2.ZERO) -> void:
 		tween.tween_callback(queue_free)
 
 
-## Mort : tombe en tournoyant.
 func _fall(delta: float) -> void:
 	velocity.y += 600.0 * delta
 	global_position += velocity * delta

@@ -1,9 +1,4 @@
 extends Control
-## Menu principal, utilisable sans souris :
-## - flèches / manette (actions ui_*) : la navigation par focus de Godot ;
-## - W / S (actions Up / Down) : déplacent aussi la sélection ;
-## - Entrée, ou Tirer / Sauter (pratique sur la borne) : valident.
-## Un bouton dont l'écran n'existe pas encore est grisé automatiquement.
 
 const SCENES := {
 	"Jouer": "res://scenes/levels/niveau_1.tscn",
@@ -24,19 +19,19 @@ func _ready() -> void:
 		button.pressed.connect(_on_button_pressed.bind(button.name))
 		if SCENES.has(button.name) and not ResourceLoader.exists(SCENES[button.name]):
 			button.disabled = true
-			button.focus_mode = Control.FOCUS_NONE   # la sélection saute ce bouton
+			button.focus_mode = Control.FOCUS_NONE
 	$Boutons/Jouer.grab_focus()
 
 
 func _process(delta: float) -> void:
 	_time += delta
-	title.position.y = 22.0 + roundf(sin(_time * 2.0) * 2.0)   # le titre flotte doucement
+	title.position.y = 22.0 + roundf(sin(_time * 2.0) * 2.0)
 
 
 func _on_button_pressed(button_name: String) -> void:
 	match button_name:
 		"Jouer":
-			GameState.start_new_game()            # vies et score à zéro, puis intro du niveau 1
+			GameState.start_new_game()
 		"Quitter":
 			get_tree().quit()
 		_:
@@ -49,7 +44,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("Shoot") or event.is_action_pressed("Jump"):
 		if focused is BaseButton and not focused.disabled:
-			get_viewport().set_input_as_handled()   # AVANT : le bouton peut changer de scène
+			get_viewport().set_input_as_handled()
 			focused.pressed.emit()
 	elif event.is_action_pressed("Down"):
 		var next := focused.find_next_valid_focus()

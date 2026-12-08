@@ -1,7 +1,5 @@
 class_name ReineDead
 extends ReineState
-## Vaincue : série d'explosions, animation d'explosion de la planche, chute, puis disparaît.
-## L'arène se rouvre ; le niveau écoute le signal `died` pour la suite.
 
 
 func enter() -> void:

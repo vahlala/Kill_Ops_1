@@ -9,7 +9,7 @@ signal died
 @export var max_fall_speed: float = 600.0
 
 var hp: int
-var facing: int = 1          
+var facing: int = 1
 var is_dead: bool = false
 
 var anim_player: AnimationPlayer
@@ -43,7 +43,6 @@ func set_facing(direction: float) -> void:
 		sprite.flip_h = facing < 0
 
 
-## Joue une animation, que le player utilise AnimatedSprite2D.
 func play_animation(anim_name: String) -> void:
 	if animated_sprite and animated_sprite.sprite_frames \
 			and animated_sprite.sprite_frames.has_animation(anim_name):
@@ -54,14 +53,12 @@ func play_animation(anim_name: String) -> void:
 			anim_player.play(anim_name)
 
 
-## Joue une animation une seule fois, puis enchaîne sur `then` (ex. attaque puis vol).
 func play_once(anim_name: String, then: String) -> void:
 	if anim_player and anim_player.has_animation(anim_name):
 		anim_player.play(anim_name)
 		anim_player.queue(then)
 
 
-## Inflige des dégâts avec un recul optionnel.
 func take_damage(amount: int, knockback: Vector2 = Vector2.ZERO) -> void:
 	if is_dead:
 		return

@@ -1,6 +1,5 @@
 class_name CracheurApproach
 extends CracheurState
-## Joueur loin : seek vers le point de tir.
 
 
 func physics_update(delta: float) -> void:

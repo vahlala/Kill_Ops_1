@@ -1,6 +1,5 @@
 class_name FourmiHurt
 extends FourmiState
-## Touchée par une balle : recule un peu et clignote, puis charge.
 
 var _timer: float = 0.0
 
@@ -23,4 +22,4 @@ func physics_update(delta: float) -> void:
 
 	_timer -= delta
 	if _timer <= 0.0:
-		Transitioned.emit(self, "Charge")   # touchée : elle sait où est le joueur
+		Transitioned.emit(self, "Charge")

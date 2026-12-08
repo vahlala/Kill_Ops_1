@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// Boule de plasma (projectiles ennemis) : cœur blanc, tourbillon orange, halo.
 render_mode blend_add;
 #include "res://assets/shaders/bruit.gdshaderinc"
 

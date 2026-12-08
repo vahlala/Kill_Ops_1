@@ -1,5 +1,4 @@
 extends BaseState
-## État de test : immobile. Passe à Move si on appuie sur gauche/droite.
 
 func enter() -> void:
 	character.modulate = Color.WHITE

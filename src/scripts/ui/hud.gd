@@ -1,13 +1,10 @@
 class_name HUD
 extends CanvasLayer
-## Interface de jeu : vies, PV, arme et munitions, score, difficulté.
-## Rien n'est relu à chaque frame : chaque élément se met à jour quand
-## le joueur ou GameState émet le signal correspondant.
 
-const PISTOL_ICON := Rect2(80, 80, 28, 16)    # régions de weapons.png
+const PISTOL_ICON := Rect2(80, 80, 28, 16)
 const HEAVY_ICON := Rect2(144, 80, 25, 16)
 
-@export var life_icon: Texture2D               # petite tête du soldat (AtlasTexture)
+@export var life_icon: Texture2D
 
 var _shown_score: int = 0
 
@@ -20,7 +17,6 @@ var _shown_score: int = 0
 
 
 func _ready() -> void:
-	# Le joueur est trouvé par son groupe ; il est prêt avant le HUD (placé après lui).
 	var player := get_tree().get_first_node_in_group("Player") as Player
 	if player:
 		player.health_changed.connect(_on_health_changed)
@@ -40,7 +36,6 @@ func _on_health_changed(hp: int, max_hp: int) -> void:
 	health_bar.update_value(hp, max_hp)
 
 
-## Une petite tête par vie restante.
 func _on_lives_changed(lives: int) -> void:
 	for icon in lives_box.get_children():
 		icon.queue_free()
@@ -58,11 +53,10 @@ func _on_ammo_changed(heavy_ammo: int) -> void:
 		ammo_label.add_theme_font_size_override("font_size", 8)
 	else:
 		atlas.region = PISTOL_ICON
-		ammo_label.text = "∞"                  # le pistolet ne manque jamais de balles
-		ammo_label.add_theme_font_size_override("font_size", 14)   # le symbole est petit dans la police
+		ammo_label.text = "∞"
+		ammo_label.add_theme_font_size_override("font_size", 14)
 
 
-## Le score défile jusqu'à sa nouvelle valeur au lieu de sauter.
 func _on_score_changed(score: int) -> void:
 	var tween := create_tween()
 	tween.tween_method(_set_score_text, _shown_score, score, 0.4)

@@ -1,19 +1,15 @@
 class_name GenericProgressBar
 extends ProgressBar
-## Barre de progression réutilisable (cours c09b) : on lui donne une valeur
-## et un maximum, elle se met à jour et change de couleur selon le niveau.
 
-@export var color_high: Color = Color(0.3, 0.85, 0.3)     # plus de la moitié
-@export var color_mid: Color = Color(0.95, 0.8, 0.2)      # entre le quart et la moitié
-@export var color_low: Color = Color(0.9, 0.2, 0.15)      # moins d'un quart
+@export var color_high: Color = Color(0.3, 0.85, 0.3)
+@export var color_mid: Color = Color(0.95, 0.8, 0.2)
+@export var color_low: Color = Color(0.9, 0.2, 0.15)
 
 var _fill: StyleBoxFlat
 
 
 func _ready() -> void:
 	show_percentage = false
-	# Un ProgressBar garde une hauteur minimale calculée d'après sa police,
-	# même sans pourcentage : une police minuscule permet une barre fine.
 	add_theme_font_size_override("font_size", 1)
 	_fill = StyleBoxFlat.new()
 	add_theme_stylebox_override("fill", _fill)

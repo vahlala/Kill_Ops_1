@@ -1,6 +1,5 @@
 class_name FourmiPatrol
 extends FourmiState
-## Marche lentement, fait demi-tour au bord du vide ou devant un mur.
 
 
 func enter() -> void:

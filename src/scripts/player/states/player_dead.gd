@@ -1,11 +1,10 @@
 class_name PlayerDead
 extends PlayerState
-## Mort : plus aucun contrôle, le corps retombe et glisse jusqu'à l'arrêt.
 
 
 func enter() -> void:
 	player.play_animation("Dead")
-	player.set_collision_layer_value(2, false)   # les ennemis ne le touchent plus
+	player.set_collision_layer_value(2, false)
 
 
 func physics_update(delta: float) -> void:
